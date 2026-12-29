@@ -45,7 +45,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #shopx{position:absolute;right:calc(8px + env(safe-area-inset-right,0px));bottom:4px;width:44px;height:44px;background:none;border:0;color:#ff4f68;font-size:16px;font-weight:800}
 #shopn{text-align:center;font-size:13px;color:#b9b3ba;padding:0 16px 10px;flex:none}
 #shopg{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:9px;align-content:start;padding:0 calc(12px + env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));max-width:1240px;width:100%;margin:0 auto;box-sizing:border-box}
-#shopg h3{grid-column:1/-1;margin:10px 0 0;font-size:15px;font-weight:800;color:#fff}
+#spkh{display:none;left:50%;top:calc(54px + env(safe-area-inset-top,0px));transform:translateX(-50%);padding:3px 10px;border-radius:4px;background:#0a1a2acc;border:1px solid #ffd23f;color:#ffd23f;font-size:12px;font-weight:800;white-space:nowrap;pointer-events:none}#spkh.dr{background:#ffd23f;color:#1a1400}.pt{position:relative}.pt.sp::after{content:"";position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;background:#ffd23f;border:1px solid #1a1400;transform:rotate(45deg) scale(.8)}#shopt{flex:none;display:flex;gap:6px;overflow-x:auto;padding:4px calc(12px + env(safe-area-inset-right,0px)) 10px calc(12px + env(safe-area-inset-left,0px));touch-action:pan-x;scrollbar-width:none}#shopt::-webkit-scrollbar{display:none}#shopt button{flex:none;min-height:44px;padding:0 13px;border:1px solid #ffffff40;border-radius:8px;background:#0003;color:#fff;font:700 14px system-ui,"Noto Sans KR",sans-serif;touch-action:pan-x}#shopt button.on{background:#fff;color:#75304f}#shopt i{font-style:normal;font-weight:500;opacity:.75;margin-left:5px}#shopg h3{grid-column:1/-1;margin:10px 0 0;font-size:15px;font-weight:800;color:#fff}
 .skc{position:relative;height:124px;border:2px solid #0000;border-radius:9px;background:linear-gradient(#894d69,#75405a);color:#fff;overflow:hidden;padding:0;text-align:left;touch-action:pan-y}
 .skc::before{content:"";position:absolute;left:-6px;top:18px;width:116px;height:100px;background:#ffffff17;clip-path:polygon(0 0,100% 0,50% 100%,0 0,18% 11%,50% 78%,82% 11%,18% 11%)}
 .skc img{position:absolute;left:50%;top:48%;height:92px;max-width:92%;object-fit:contain;transform:translate(-50%,-50%) scaleX(-1);filter:drop-shadow(0 3px 5px #0007)}
@@ -238,7 +238,7 @@ body.picking #pick{display:block}body.picking>*:not(#pick):not(#cv):not(script):
 <canvas id="cv"></canvas><div class='f' id='bl'></div><canvas class='f' id='mm' width='200' height='200'></canvas>
 <div class="f" id="jr"></div><div class="f" id="jl"></div>
 <div class="f" id="jb"><div id="jk"></div></div>
-<div id="rankhud"></div><div class="f hud" id="cred">◈ 800</div><div class="f hud" id="callout"></div>
+<div id="rankhud"></div><div class="f hud" id="cred">◈ 800</div><div class="f hud" id="callout"></div><div class="f hud" id="spkh"></div>
 <div class="f hud" id="top"><div class="team" id="tmL"></div><div class="scb" id="scL">0</div><div id="tmc"><div id="tm">1:40</div><div id="en"></div></div><div class="scb" id="scR">0</div><div class="team" id="tmR"></div></div>
 <div class="f hud" id="hpbox"><div id="hpt"><b>100</b></div><div id="hpb"><div id="hp"></div></div></div><div class="f hud" id="am"></div>
 <div class="f hud" id="ch"></div><div class="f hud" id="hm"></div>
@@ -254,7 +254,7 @@ body.picking #pick{display:block}body.picking>*:not(#pick):not(#cv):not(script):
 <div class='f' id='buy'><div id='byTeam'></div><div id='byMain'><div id='byTop'><span>구매 단계</span><span id='cr'></span><span><span id='bty'></span>초</span></div><div id='byGrid'></div><div id='bySk'></div></div><div id='byInfo'><div id='byDet'></div><button id='buyBtn'>구매</button><button id='sellBtn'>판매</button><button id='rdy'>준비 완료</button></div></div>
 <div class='f b ab' id='sw'>무기<br>교체</div><div class='f b ab' id='sl' style='display:none'>슬라이드<br>Shift</div><div class='f' id='tabb'>TAB</div><div class='f b ab' id='dr'>무기<br>버리기 G</div><div class='f b' id='pk' style='display:none'>줍기</div><div class='f' id='sbd'></div>
 <div class="f b" id="fire">사격</div>
-<div id="shop"><div id="shoph">스킨 상점<button id="shopx">닫기</button></div><div id="shopn">누르면 장착되고, 다시 누르면 기본 모양으로 돌아가요.</div><div id="shopg"></div></div>
+<div id="shop"><div id="shoph">스킨 상점<button id="shopx">닫기</button></div><div id="shopn">누르면 장착되고, 다시 누르면 기본 모양으로 돌아가요.</div><div id="shopt"></div><div id="shopg"></div></div>
 <div class="f" id="ov"><nav id="lbar"><span class="lh">로비</span>
 <button class="lnav" data-open="mappick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>맵</button>
 <span id="crest">NEON STRIKE</span>
@@ -715,10 +715,564 @@ const SKINS=[
 {id:'prime_v',n:'프라임 밴달',w:'밴달',s:'prime'},
 {id:'neon_v',n:'보라 네온 밴달',w:'밴달',s:'neon'},{id:'neon_p',n:'보라 네온 팬텀',w:'팬텀',s:'neon'},{id:'neon_m',n:'보라 네온 마샬',w:'마샬',s:'neon'},{id:'neon_c',n:'보라 네온 클래식',w:'클래식',s:'neon'},{id:'neon_k',n:'보라 네온 검',w:'칼',s:'neon'},
 {id:'smoke_g',n:'검은 연기 가디언',w:'가디언',s:'smoke'},{id:'smoke_p',n:'검은 연기 팬텀',w:'팬텀',s:'smoke'},{id:'smoke_s',n:'검은 연기 스펙터',w:'스펙터',s:'smoke'},{id:'smoke_h',n:'검은 연기 고스트',w:'고스트',s:'smoke'},{id:'smoke_k',n:'검은 연기 낫',w:'칼',s:'smoke'},
-{id:'reaver_v',x:1,n:'약탈자 밴달',w:'밴달',s:'reaver'},{id:'reaver_h',x:1,n:'약탈자 셰리프',w:'셰리프',s:'reaver'},{id:'ion_o',x:0.62,n:'이온 오퍼레이터',w:'오퍼레이터',s:'ion'},{id:'pop_s',x:0.7,n:'팝아트 스펙터',w:'스펙터',s:'pop'},
+{id:'reaver_v',x:1,n:'약탈자 밴달',w:'밴달',s:'reaver'},{id:'reaver_h',x:1,n:'약탈자 셰리프',w:'셰리프',s:'reaver'},{id:'ion_o',x:0.62,n:'아이온 오퍼레이터',w:'오퍼레이터',s:'ion'},{id:'pop_s',x:0.7,n:'발로란트 GO! Vol. 1 스펙터',w:'스펙터',s:'pop'},
 {id:'champ_k',n:'2021 챔피언스 카람빗',w:'칼',s:'champ'}];
+const TC=`알티튜드|184c8a142749829fba1e72d9|wave|fin||hc74||알티튜드 너클 나이프|302b30443560fccbe1ff3ff1|dagger
+제노헌터|3d3e3d555955717571cdd9ce|solid|plate||hb72||제노헌터 칼|8b8986444643b1aeacd9d5cf|knife
+넵튠|c8ccc2dee4dfadb0aa99cfd9|solid|none|.3|h9b0||넵튠 후크|4c3f37615552937045d99b50|hook
+심장파괴자|1a12145b1821a33343e42b46|stripe|fin||h94f|
+전략플레이|623fb3352389a77dd7fffc64|paint|toy|.1|h9b5|
+룬스톤|3a393b8e6452c99478ffaf87|solid|plate|.7|h91d|
+혜성|2a5b482bb86bb8c5b32cff8c|grad|fin||hc36||혜성 검|31b85732744b7b897a3cff74|sword
+둠 윙|1d1d323637514d4ab5514dfd|solid|wing||hb1d|
+둠브링어|464140ac5a007c776ffe8500|solid|gem|.8|hb84||둠브링어 전투도끼|f993003936369a4a11ff9700|axe
+글리치팝|484650358992ca66d5ef61ff|pixel|strip||h982||글리치팝 단검|494440de9c52a233b5ffad52|knife
+니트로|917b1b413d3dd1bc44ffe134|stripe|plate||hcfa|
+토포텍|3f3c685160876199bc7539ee|wave|plate||hb73|
+팝몬즈|585d6d3b404aadb0bad9373b|solid|plate||hb45||팝몬즈 칼|48474d696970a02c2cff3d37|knife
+갤러리아|3f323c7d5c75b6749cff92d4|marble|none||hc82f|
+돌미르의 복수|c13bb249484cf487d0ff48eb|crystal|crystal||hc0a||돌미르의 심판|ce2dabe960b8fecdf3ff2fd2|sword
+나노브레이크|41434b3db0e6387fe51b78ff|line|strip||hb84|
+.EXE|2527293a3c3da4b4b5e1fcfd|line|strip||hc83|
+네오 프런티어|4d39326e625e918681d99d8a|wood|none|.2|hb4d||네오 프런티어 도끼|513c37664b45878181d96746|axe
+프라임//2.0|775714c6a73ce7e7ebffd43f|solid|strip|.6|hb72||프라임//2.0 카람빗|e7aa1ca9acb9fdfcf4ffb916|karambit
+프리즘 III|9e4212e88b21d05f2cff9112|solid|plate||h80|
+스마이트|144d7b0f1a3372c5e766d2ff|crack|none||hb80||스마이트 칼|072758295283a1edf75fd4ff|knife
+연합: 코브라|3d4c3c1e201d60845b95e39d|stripe|plate||h82d|
+간계|1e1c1bd1b5a2fbf1e4ffdac0|marble|none||hb2d|
+특별한 선물|514f560f1419808eb3a6befa|star|none||h1fa|
+라이트웨이브|4e927c405d544dc2e736ceff|grad|strip||hb724|
+센세이션|984f48b88a5c83339bb22ed9|swirl|none||hc825|
+오리온|324c7b323136b9bcb85382d9|solid|fin||hcb2||오리온 검|00ebef3c5c721da2ba00fbff|sword
+빛의 감시자|3a332b5b4d3be8f4fbbed9ff|solid|wing|.8|hb16||유물석 단검|3e33298a95afbbd0f0bdd8ff|dagger
+스키마|441b1b57201f4e4242d94342|solid|none||hc45|
+늑대인간|79272a201e23aca9b1d94046|swirl|dragon||hc35|
+약탈자|504c62151519909099b0a6d9|swirl|spike|.7|hb36||약탈자 카람빗|2b2b314a4b57b7b5bb9a7aff|karambit
+소버린|99774c615649dcb879ffce78|solid|wing|.9|hb82||이터널 소버린|787f7831271bf3efe1ffc36e|katana
+에보리 꿈날개|acb3dd928a838e83e78b7cff|grad|wing||hc36||에보리의 마법봉|b4cac6222631f4f7fbe2fffb|wand
+프리핸드|b62738d58c363f7bcfffa031|paint|none|.1|h3d6|
+에어로졸|423949211d2ab872c4ec82ff|paint|none||h71f|
+운명의 손|48413caf7536cfa665ffa340|solid|gem|.9|hb3a||운명의 홀 |4f40352b231ed19054ffa14b|wand
+블라스트X|a358255f9743c1c0c0e97a2e|solid|toy|.1|hb26||블라스트X 폴리머 나이프테크 코팅 나이프|a4a5a24e8f2fd18d64ec7b26|knife
+솔라렉스|3d3f51585971a6aad23565d9|crystal|gem|.8|hb46||솔라렉스 유물|0065ee1e233a18419f006cff|dagger
+우주 관통자|7484ad1f1425c0c7cca3baf7|solid|strip||g84a|
+발로란트 GO! Vol. 2|cd84163f3a38f0f1ddffa012|brush|none||gc0f||요루의 스타일리시 버터플라이 빗|3372e320449e96301c317aff|butterfly
+아리스토크랫|ab8b5a60523ed0b784ffdb90|floral|gem|.9|gc945|
+가이아의 복수|8d93a4cf19279f2d35ff0d1f|marble|leaf||gb71||가이아의 격노|bc06136f7682f96771ff0018|dagger
+엔데버|a7aab1363437d7d9dbffc557|solid|plate||gc93f|
+범블단|b64a101c1817e6ba7aff8a2a|stripe|plate||g983|
+네뷸라|312045482b6063389d7c34dc|star|none||gb4a||네뷸라 칼|3e254b2018298043c99237ff|knife
+두들 버즈|8a89893e3c3db5b4b5ff2673|paint|none|.1|gb1d5|
+용문|5b6f65539e92c3a179ffca8d|cloud|none||gb81|
+싱귤래러티|4240431b1a1a8d8889663fd9|crystal|ring||gb46||싱귤래러티 칼|3d3b3ff2e1f2cf97f9cc88ff|knife
+러쉬|9b15144b4a4ab9b5b2dd1615|stripe|plate||g9b82|
+하이브마인드|60617c38364999a2bcc8d5ff|scale|dragon||gc16||하이브마인드 검|f7f7f662677cddd4e2c0c5e4|katana
+미식가|414348151416cdced3f6f8ff|marble|plate||gfe|
+스핏파이어|393336bb3a29c7c2c3ff4027|flame|none||g3fa|
+디지헥스|1f567933424c3fafcb2fd7ff|hex|strip||g983|
+히에로스케이프|4f4f641c1d239d9ab0494ddb|rune|ring||g9b2||히에로스케이프 칼날|9994ae454658ebe7f1a09ee2|dagger
+보병대|6c5d534a3b34988578d9b9a2|wood|none|.1|g3fa6|
+골드윙|48413fae835adabb83ffd386|tiger|wing|.8|g803|
+아웃포스트|d9a031a0681bc8c3bdffb931|solid|strip||g83||아웃포스트 근접 무기|d8a4344a4843e0f1f9ffbe35|dagger
+프리즘|172d7d424491155ac30066ff|grad|none||gb3f6||프리즘 칼|0145b903255b737071005eff|knife
+아쿠아티카|34d4f20e3da33083e6117eff|wave|none||g1e5|
+윤슬|1815144337307a5138d9824f|floral|leaf|.8|g0a6|
+몬스트로시티|43494a2b2c2db75f3dff6f37|scale|plate||gc46|
+눈까 올비다도스|9a322458798fc7624aff6642|floral|none||gc92||까뜨리나|d74a16afa492e1d0deff5211|karambit
+셀레스티얼|57676b79796fab9076ffc99a|cloud|gem|.8|gb82||셀레스티얼 부채|7555393e2d1ec7a06bffc373|fan
+메이지펑크|63493a302420a09186d9a383|solid|ring|.8|g4fa||메이지펑크 쇼크 건틀릿|54453b29231efcf9f0ffae66|claw
+미니마|4443415c5a577d7a77d9d3cd|solid|none||gb4f6|
+용맹한 영웅|a6763a40372fd7a65bffbb52|solid|wing|.9|gc3f||여의봉|ab66326a0b0bd29a64ffaf61|baton
+몽타주|2629464c63a6e99aea56d7ff|crystal|strip||gb26||몽타주 도끼|201d202e375bfc65edff4bed|axe
+아이온|a4aaadbcc1c58e9196326eff|solid|fin||gc26||아이온 카람빗|9b9ea1b0b5b6818489f5fdff|karambit
+도깨비|8f3429433c3eca9c40ffba31|cloud|spike||gc92||오니마루 검|9e322b4d4a4cf5ede2e14137|katana
+아홉 개의 목숨|99a5af4a55627095a88eccec|cloud|none||gb0a|
+폴리프로그|2b7761bd2f4c42ddda2bfffb|crystal|none|.1|g4d6|
+돼지, 날다|3d5e8a28324fd77b923fadff|cloud|toy|.1|g82d|
+퍼즐|411f93392f3a6e60865c26d9|pixel|none||g83a|
+첫 충돌|3128363b404d81c7c7ffb264|crystal|none||g90d|
+빛의 감시자|3b36311e1d1bbccde5c9dfff|solid|wing|.8|gc4f||감시자의 유물|9bb1d4695741d0e3f3b8d4ff|dagger
+벚꽃|b0adacc2bebde8e5e4fffcfa|floral|none|.1|gc045|
+엘리시움으로 향하는 열쇠|acb3b168625bd1dcdae0b88a|solid|wing|.7|gc4e||엘리시움으로 향하는 열쇠|4f3f30847a6cd0d6cdd9c7ae|dagger
+Hi-DR0|d89b42329aad9dd3daffb446|stripe|strip||gb4f||Hi-DR0 진압봉|f9f634e4a613f3f49cffb402|baton
+실루엣|603d37825c48e4ceb1fdc78b|floral|none||g82a|
+스노우폴|88a2b462859ba7bccb45b7dd|cloud|none||gb80||스노우폴 지팡이|7694a9635744ab8c57f0bd65|wand
+티탄메일|79776c4443419d9b87fffdc8|crystal|spike||gc72||티탄메일 메이스|efec694e4c46c4bf60fffc6b|claw
+미스트블룸|63494e342937fae1e0ffcda0|floral|leaf||gc3e||미스트블룸 팬블레이드|f9f8f79c6d6dddb4c26f6ae4|dagger
+헤일로폼|1863a8358cca99b3da33aaff|wave|none||g2fa|
+블랙스파이어|2a2b2b4e4e4d8a8784d9d3cd|solid|spike||gb46||블랙스파이어 분열기|3232311a1a19605e5dd9d1c4|dagger
+불멸|94783a69512accb05dffd55c|solid|none|.9|c4a5|
+RGX 11z 프로|7aa239474949b0d04dd0ff42|line|strip||c2a5||RGX 11z 프로 검|9ebd3e3e3f418e8f87d3ff4d|knife
+천공의 사신|3536364a4e4f70747702ff00|solid|strip||c736||천공의 사신 검|2f2f2f505152e6e7ee22ff00|sword
+다이버전스|7f848b514c51c9cdcef7feff|solid|fin|.8|c80f||다이버전스 지팡이|9996952c2828bebfbfffd1a0|baton
+아락시스|8c775339332bad986df2d088|solid|strip|.8|c91f||아락시스 생물 채취기|99f9fa2b2b2a6afaf951ffff|claw
+넵튠|b0b3abc7cfcfecf0e9fbfff6|solid|none|.3|c1a6||넵튠 앵커|6861643f332cab7041ef8e41|pick
+가이아의 복수|b827304a5673aaaab7ff2d3b|marble|leaf||c3ad||가이아의 분노|ea0c21b41b2af65465ff041c|axe
+MK 7 리버티|5a564c36322c8b827dd9c9bf|solid|plate||c8fa||MK 7 리버티 컴뱃 나이프|938d8f56534fb3aeb1fbf3f7|knife
+아틀라스 // CMD|967d651d1c1db49e86fbd8b0|solid|plate|.2|c0e6||아틀라스 // CMD 단봉|b4997a806750d0ba9dffdfb5|baton
+2021 챔피언스|1d1c1c695d3dae9f63f3db78|stripe|strip|.8|c||2021 챔피언스 카람빗|53493b93652bb2b4b5d99033|karambit
+2023 챔피언스|1a1614312e2d886929d99e26|line|strip|.8|c||2023 챔피언스 쿠나이|302d2e1a181ad0ac39ffcc24|dagger
+오리진|39373665594b9d8057dcab68|solid|ring|.8|c72f||오리진 초승달검|2e2d2f464442e6aa53ffb03e|crescent
+페이즈가드|2d2b2b111010736a68d9c6c1|solid|plate||c93e||페이즈가드 절단기|3b3938585251f9f7f7fffefd|knife
+별빛 오디세이|1e399725294b69cff23280ff|star|gem||c3a6|
+신록의 카페|95796a504338d2cab8d9ae97|stripe|toy|.1|c905||신록의 카페 식칼|2e28294f772cc7bbba89d944|knife
+글리치팝|4a4749262525a039afdc32f4|pixel|strip||cb0f||글리치팝 도끼|bd47dc3b3a3de0a76245eaff|axe
+크로노보이드|443f3b26211ee0ded8ffe8cd|star|ring|.7|cb84||시작점|000c7f2640b96ea6f9579bff|crescent
+혼돈의 서막|37343410100f7c6f6ad9beb3|solid|spike||c1f5||혼돈의 칼날|e99f53393437ca8146ffab54|sword
+엘더플레임|5e51573e34358d7981ffc38d|scale|dragon|.2|c82f||엘더플레임 단검|5d4f51bc9d8a957a6effd2b6|dagger
+임페리움|35735fa99162e4d29c39f1b1|scale|dragon|.7|c84f||임페리움 칼날|2ad69e1c7865b69d622affba|crescent
+싱귤래러티|201e28100f12fdf8fefef8ff|crystal|ring||c3||싱귤래러티 버터플라이 나이프|f9ddfa141315f1b2ff985dff|butterfly
+오라 바이 원탭|8ea1bf181818b8c8e6c3d8ff|stripe|plate||cb4f||오라 바이 원탭 칼|28272455575af9f9fafffccf|knife
+사마드|a27547493d33f1e5a7ffc777|solid|gem|.8|cb26||세르케트의 칼날|ae723c67472dedae64ffaf50|scythe
+벤투리|38393f1f20248395a0b0cde1|line|strip||c2d6||벤투리 칼|777b873e4044dadbe371fff7|knife
+포세이큰|4b4d4b20201fb3aba3fbeddf|swirl|spike|.7|c0f6||포세이큰 의식용 검|262a29626867b6afa3fff3df|dagger
+팀 에이스|201e3c4e3688d582e5ea7cff|crystal|none||cb82f|
+심장봉쇄자|2e233b151019aec9dbfa0a58|grad|fin||c3||심장 절단기|99b8e6130d1ae41767ff0063|axe
+슈퍼셋|5f8d0324232391bc3abaff2e|line|none||c0d|
+몰락|a6702b6a411ba42b36ffbf2e|scale|gem|.8|c1ad||몰락 단검|4a443fe3a133b47f3fffaf28|karambit
+.SYS|f22e3c4b4345ac3948ff2837|line|strip||c745||.SYS 근접 무기|ec0e30574447fe0086ff052b|axe
+네오 프런티어|543e38241916837771eed4bb|wood|none|.2|c1||네오 프런티어 올가미|654a32473223856d4fd9a971|rope
+프리모디움|363331605c5ba2988ce3d2bf|scale|dragon||cb16||프리모디움 칼날|767069372d2bab9d8eff3000|dagger
+EX.O|2c253c524d718c73aebc91f3|crystal|fin||c4e6||EX.O 에지|6e619927262f594c759b88db|katana
+호라이즌|c5635be0946da699a4ffa272|cloud|none||c9726|
+프라임|514b4c2b2526dbdbddffda42|solid|strip|.6|0a6||프라임 도끼|f9e21a45305ac09737ffbc02|axe
+제로팽|8b4c3944352fa98261ecac76|solid|fin|.7|c3||제로팽 칼|252526463930eec9a0ffd19c|knife
+아발란체|5671963a5576a1b8d79cc7ff|crystal|none||cb0d6|
+버블 팝|4854a98e7b9e619ae7509bff|dots|toy|.1|c80a||버블 팝 응원봉|0a28b16673d6b5abf30531fd|baton
+가드레일|231f234f4947857663f1ce9f|solid|plate||c21a||가드레일 해머|91684c18181cb49e81d9996d|hammer
+암.시장|653b2529201f6f6562d97b4b|wood|none|.2|c90d||암.시장 버터플라이 나이프|4b4a4994918ec4c0bafff9f0|butterfly
+프리즘 II|8b124c3a3735e327a9ff05b1|grad|none||c7415|
+K/TAC|1e1d1f111010913e8cd946d1|star|strip||c94f||K/TAC 검|aaabb1695e6a9d36d4b11fff|katana
+솔라스트라이드|5a595d1e1a1ccecdceff783e|line|fin||ca||솔라스트라이드 화염방사기|3b3b40757375dadad9ffeb76|knife
+에이몬디어|332f2d6d5d4e9c8564dab47e|rune|gem|.9|c974||에이몬디어의 검|5a4829efe584d3c389fff383|dagger
+스마이트|42c0ea2d5d8191d2e540cfff|crack|none||c73e||스마이트 해머|39d5f016427bd7f9fc35e2ff|hammer
+럭스|2a4a9ae8ecf4c8d0dc4a7ae0|solid|none||c83f6||럭스 칼|2a4a9ae8ecf4c8d0dc4a7ae0|knife
+아케인 컬렉터 세트|3f3a326852309e814cdead55|rune|ring|.8|c|c아케인 밴달|아케인 건틀릿|2a2526544031bca283ffd5a3|fist
+메이지펑크|513c348f6344b79173d9905e|solid|ring|.8|cb||메이지펑크 스파크스위치|855540413430cbbfb4d98763|butterfly
+2025 챔피언스|28241e63563fc8a968ffcf6f|line|strip|.8|c||2025 챔피언스 버터플라이 나이프|27231ee5ad50e9e4c7ffbc4b|butterfly
+미니마|3f3d3b4f4d4a6a6863d9d4c9|solid|none||c93d||미니마 카람빗|f9f9f7474642f9f9c7ffff80|karambit
+오버드라이브|5f1a178b3128bc5a44ff623e|paint|plate||c745||오버드라이브 검|321a13ba2b1e82382fff2b17|katana
+실바누스|326bac2c333f4da3e836a5ff|star|leaf||cb4f5|
+크림슨비스트|50444e1f1b1ff5854fff7533|flame|spike||c84d||크림슨비스트 해머|e35e34f0c0609f4542ff6432|hammer
+쿠로나미|575b633d3c4195a8ba167dd9|solid|spike|.7|c4d6||쿠로나미 단검|5d6c7d48373cb6c9d7d0ecff|dagger
+벨라플레르|8351c36f5878c796e6a764ff|floral|wing||c736|
+비단결|9b9da52b211dc3c4c7d9ba8c|floral|leaf|.7|cd5||비단결 부채|c6c4bd9495a1b99a54ffe565|fan
+크라이오스테이시스|4e4c46292723856f62d9ae95|circuit|ring||c90f||크라이오스테이시스 임팩트 드릴|3d3c35646758938b73d9cba1|hammer
+달빛|3a434d456882a596876ba9d9|swirl|none||c3d6||달빛 추락|3565882d37415de5f245eeff|karambit
+로그|373636141415595859d9d6d8|solid|plate||c7f||로그 주먹 단검|5755563131318c929cc0cadb|dagger
+검은 가시|1e1d1f322e327f2d4cd93373|swirl|spike||c0ad||검은 가시 칼날|333131211c1d626779d9061b|dagger
+홀로 메리디안|362f311e1617817e85e94515|hex|strip||c84f||홀로플레어|4b3736c6290cd8ced4ff2800|knife
+트랜지션|eb24ec2826319fd5f1fe1eff|pixel|strip||c915||트랜지션 칼|ef28f079dbf0e198fcfe22ff|butterfly
+에리스|6e779419181abbbfc89eacd9|solid|wing|.8|cad||에리스의 문양|595f864a474df4f3f38c97d9|karambit
+바이트시프트|4c464a181718938d94f5f6ff|stripe|fin||c83e||바이트시프트 칼|d3d2d72f2c3099969cfaf9ff|karambit
+토크|50494424201f8d877be9e0c7|solid|ring||c0f6||토크 코일러|6a666346413fee764aff682f|knife
+스노우폴|8aa7bd598ea5438ba445bde6|cloud|none||cd6||스노우폴 도끼|86acbf6b4b3dadd8dfe7b37e|axe
+약탈자|4744551f1e247c7981aca3d9|swirl|spike|.7|fa||약탈자 나이프|504f5a29272ed2cfcefffaf9|knife
+결속된 세계|375352506e7076929095d3d9|marble|leaf||c3fa||번영검|d8c890988f7793a9dc9bb9ff|sword
+카발리에|4f413966625bf2f1ebd98260|solid|none||c73f5|
+페이스라인|ab5029262528e08d5cff8f4e|stripe|fin||c2a5||페이스라인 에지|e55f209934091f78ed006fff|knife
+사이랙스|5d66721b1b1baab3c2dae8ff|solid|fin|.8|c3a5||사이랙스 팬블레이드|7d85911e1d1fc0c5ccd6e1f4|butterfly
+무제한|b70407353231df282aff080b|brush|none||c936||무제한 방망이|d700068d0309aaa8a7ff0007|bat
+샌드스웹|907847252627bca062ffd36f|solid|gem|.8|c4d6||샌드스웹 단검|7a6c3b4d4526e4cc83b225ff|dagger
+심해|0d3de41f3279349aea053cff|swirl|none||c935|
+원더스탈리온|837bb9c38c70cbcfc5ffb18a|star|toy|.1|c2a6||원더스탈리온 해머|50a6bdd3a1a9d8e7e766deff|hammer
+에고|2a2928adadac8b8a89da9f37|stripe|none||c3ae5||에고 칼|714c133b3733e3ae49ffb832|knife
+홀로모쿠|5c45342b1e179a8f73ffeabf|wood|leaf|.1|c92e||카이마나|583c2d7c6a519d9276ffecb3|bat
+황무지|4e494525201c7f7772dfcec3|camo|plate||c41d6|
+스플래시X|426c87324e66ce6536ff6521|solid|toy|.1|cf||스플래시X 글러브|2d918f2272735fbebb68fffb|fist
+윈터원더랜드|80989fa3bfc7def6f7d2f9ff|cloud|none||cb3d||윈터원더랜드 지팡이 사탕|ec0024ada9aadf626bff0027|hook
+스톰 마우|301f1e151111784343d96867|tiger|dragon||c805||스톰 마우 도끼|4d1d1d721a1c8b625ad92428|axe
+주파수|ac6e361a1f27c1bcb6f69947|line|none||973f|
+레디언트 엔터테인먼트 시스템|0436df192c937e5537003bff|solid|toy|.1|9b3f||파워 피스트|002fc42846cd69c6f3003dff|fist
+스펙트럼|abb0be8f929de8eaf3ff3a3a|wave|ring|.2|9b0a||웨이브폼|b0b0ba918e96f5f3f6ff2125|baton
+조리개|463e3c86838eb2afb9d99260|solid|ring||9b3e||조리개 스틸레토|928f96323334fafafbfefeff|dagger
+데이터링크|2727287d8596a5adb9b5c2dd|circuit|plate||983|
+스트라이커|bdbf1c8587267aaacdfcff1d|stripe|plate||90f6||스트라이커 칼|acae0862839fc4c340f5f902|knife
+불릿박스|2c3e411c2227718391fa689e|pixel|none||972a|
+녹터넘|312a2f4f4a54696670aa64d9|swirl|wing||9b0d||녹터넘 대낫|4b48512f26256c6872d95084|scythe
+언더시티|2a2d44736385e5dae84a78d9|circuit|strip||9b80||핵|5f5d6b78708ae072e8f666ff|axe
+엠버클래드|36353648484a8b8d91ff3e00|crack|spike||9b26||엠버클래드 해머|434345202022a54f30ff1300|hammer
+혼돈의 서막|3533331c1b1b775232d98a45|solid|spike||9b46||혼돈의 철퇴|8a51203f3a3cdb954cff9f3a|hammer
+크롬덱|2a2b2c4f5153809090cffffe|solid|strip|.9|9b1d||크롬덱 건틀릿|585554353330b0a193f6dec6|claw
+벨로시티|a53b00bf6c26d1c7b4ff8621|stripe|strip||9b16||벨로시티 카람빗|b83d014e4945e5dfceff5400|karambit
+시머|60507b807eaad2c6e5d6beff|grad|none||9805|
+프라임|ae7b163f3024e5c645ffd62d|solid|strip|.6|93e||프라임 쿠나이|f5e941a18122f8f6d8fff23d|dagger
+바운드|756a421a1a1e00c0dc00deff|crack|crystal||9b80||바운드 |383b4620202331489c00ecff|axe
+뒤얽힌 운명|292140533c7dac8ec7b17aec|wave|none||91fa|
+레트로웨이브|37607c84727dcb51a7ff4ac9|grid|strip||974f|
+쿠튀르|cac3bd8b8680eee8e0fff7ed|check|none|.1|92d5|
+소울버스트|646f813c48652b5bc6135bff|flame|none||9e6|
+퍼치|bc803f4a2e21ceab8ae56e0e|floral|none|.1|9b1d|
+컴뱃 크래프트|755f4b9b8269d2bca3ffdfbb|dots|none|.0|9b82||컴뱃 크래프트 도끼|a0856a75624fc6b79ef8d2a7|axe
+제네시스|473d34242019d2bba3ffdebb|solid|gem|.7|971f||제네시스 아크|544630766448f3e095ffe88b|crescent
+리브레토|9b76634e3f3cbba08cd94a47|floral|none||93f5|
+색조 변형|303749832f5fd870baff6ed5|grad|none||9b16|
+폴리폭스|c74e1f8a4023ef9154ff883b|crystal|none|.1|984a|
+프로토콜 781-A|4141421c1c1d717075d1cfd9|solid|plate||9b46||관리자용 개인 근접 무기 유닛|3e3d3e1d1d1f929094d5d1d9|knife
+파열|56316634887655cbab50ffd0|crack|none||983d6|
+인피니티|3c4c39182016657a5cc1dc90|line|none||9b0a6|
+스펠바운드|514753201e1eb69ba2fed2de|rune|none||972d|
+물결|525672343540cad2e9d9ac79|wave|fin||981f||물결 칼|acc1e37f90b9f1e097ffe98e|knife
+그리드크래시|321e394142766b97deff9c4e|grid|strip||9835|
+콘벡스|58675999a496eff0eea3d9a6|crystal|none||984f6|
+바니시|4f4041201d216b6366d96c57|wood|none||9845|
+황무지|483e3a726b64893f40d94e50|camo|plate||9b7e||황무지 쇠지렛대|6760583a35327d3637d9464a|hook
+태스크포스 809|3e404927282a91929dffb338|solid|ring||b2d6||태스크포스 809 칼|4443457f7e829b9da7ffcd43|knife
+RGX 11z 프로|565658698a3a97b94cc7ff4d|line|strip||b0f6||RGX 11z 프로 파이어플라이|3b3c3d97b245ebea8fd5ff55|butterfly
+발로란트 GO! Vol. 1|7e55cb4437a2d065f4d34fff|star|none||b3a||발로란트 GO! Vol. 1 칼|494ec8343b949caede575dff|dagger
+발로란트 GO! Vol. 3|2e2a47d1a865ac8056ffc970|brush|none||b3d6||발로란트 GO! Vol. 3 단검|23223e4c50647276922ccdff|knife
+아락시스|564b38151719b8a173ffda8f|solid|strip|.8|b4ae||아락시스 생물 분무기|5c543e2fe8e582765623fffb|dagger
+태양석|965745653c32c5816bff9776|rune|none|.1|b873||흑요석|42433a7d4239c1825fff9d67|hammer
+컴포짓|e89917636164e9680fff6900|hex|none||b4d5||컴포짓 칼|f17100f0b63eae590dff7800|knife
+볼트|21242c454960727692a1a9d9|solid|none||b2e6||볼트 칼|2c2f364d5161f8f8f8babed9|knife
+오버레이|4d8c0038630270a23878d900|line|none||b4e5||오버레이 단검|64b6003e3e39827d818cff00|knife
+2022 챔피언스|1e1c1b86785bc1a567d90009|solid|strip|.7|b||2022 챔피언스 버터플라이 나이프|232323634a27f5ec8efff480|butterfly
+2024 챔피언스|1e1c1d635239ac7830ffd800|flame|strip|.8|b||2024 챔피언스 검|2a282658482ee7dbccffd200|katana
+2026 챔피언스|24201c64594ac2c9e0e2bc73|solid|wing|.8|b||2026 챔피언스 부채|f8f8f8b8b5ae999998ffb72a|fan
+레디언트 크라이시스 001|8ca4b5464d5da9d4e7aee6ff|dots|none||b706||레디언트 크라이시스 001 야구 방망이|b6cfda494f608a9eadc4e7ff|bat
+심연|0078c23e99ba0c659d009eff|swirl|dragon||b4a6||케룰레우스|2b44500086b34e9ec100c0ff|axe
+나노마이트|bd8847dab15fa59c98ffcb64|solid|plate||b2a5||나노마이트 너클|d7a238332f2ff4d276ffbd3a|fist
+인터헬름|402728735d5df46939ff0015|solid|gem|.7|b80d||인터헬름 검|f13429ec955cbc192fff2f23|sword
+종착지|2c282c574a4b5f95b66fc8ff|stripe|none||b4ad|
+젤리빔|85839845446861a2ea4ea2ff|dots|toy|.1|b816||젤리빔 슈가슬라이스|69f1f9eeefede2c9e365f7ff|knife
+소울스트라이프|4f5255838788b3b7b8f8feff|swirl|spike||b3a6||소울스트라이프 대낫|20202055575afcfcfbfffffe|scythe
+죽음의 풍선껌|453a5322212abd49bcff46fe|paint|spike||b4f5||죽음의 풍선껌 전기톱|990494494759b842b7da00d4|sword
+세레니티|37b17c74693cc4c18a47fdae|cloud|none||b836|
+대몰락|313a3f1d20244e848649fff7|crack|spike||b3a6||몰락한 왕의 부러진 검|2d2e2e90a297eae6dbfffaec|sword
+킹덤|44423f252424f5f4f4fffb1f|solid|none||b706||킹덤 칼|4c4b4af1f0f0f4f33bfffe1b|knife
+홍백 & 송엽 잉어|a5afbb637d8fa6675ae9806b|paint|none|.1|b80f||평정|386a9179a8bd6599b65cb0e7|fan
+데이드림스|513095d18240ead397ff963f|cloud|none|.1|b80f||데이드림스 쇠지렛대|edc05a8757dece7942ff8432|hook
+RDVR|e3e56a4d4c4eeee9ef57f4ff|pixel|plate||b|
+스플라인|3b3c3f222123348af7117aff|scale|gem||b0f6||스플라인 단검|4f4d4d201f203370e91362ff|dagger
+갤러리아|92302f868288c0b9bbd94140|marble|none||b70ad|
+솔라리움|6f84ad59872dc6d2db88d93c|solid|none||b6||솔라리움 해머|4580316f7c9176b23d96fa38|hammer
+쿠로나미|3e3e4379879a9bb2cab9dcff|solid|spike|.7|b3fa||쿠로나미 나루카미|384555242f3c7b838972a7d9|dagger
+아이온|b3b9bc393d43d7dbdef6fbff|solid|fin||b74||아이온 에너지 검|b3b7b883878bdcdbd8fffefa|sword
+도깨비|8e40333c3332c79e4effc249|cloud|spike||b71a||도깨비 갈퀴손|c929297a201fd0c0caff2d2c|claw
+스위치백|b33919d46a36cacecfff7431|stripe|plate||b0d5||스위치백 어센더|4e414093381fe15426ff4205|pick
+에어로|a72b41aea2b8e3d7e9ee3657|stripe|none||b2a6|
+장인|6c6d768f8f91ceb494ffd9aa|floral|none||b73d||장인 플뢰레|a4a19e747886414d74ffc08c|sword
+쉘스파이어|40283a69526ddad8e6cbb0d9|wave|wing||b2a6||쉘스파이어 검|603544937381d1cddad92b78|sword
+나선|212c2f4c54609092a4c5c7e6|swirl|dragon||b6||나선 단검|5c647614181cb4b9cbdde5ff|dagger
+정찰|4f4d49837a5e9c9377dacb9e|camo|plate|.1|b3a6||정찰 발리송|3e3d3a877b5fb9ae95e0cc97|butterfly
+미스트블룸|ae708155424beecdd8ffbfa4|floral|leaf||b84f||미스트블룸 쿠나이|e3c1ab7b5c57fcf2eaffd8bd|dagger
+레베리|895bd8604fa3cac8f29e65ff|star|toy|.1|b0ad||레베리 검|0070eb3637349ad1f40079ff|katana
+심장추적자|00a9e7272341cc5aa200baff|pixel|strip||b1ae5|
+전략-길드|9a9ba2595c57dcdeddfff261|floral|gem||b80|
+티그리스|291e1fcab799f6ecd1ffe5bc|tiger|wing|.7|b1f6||티그리스 검|383531efece7d8c8afffe9c7|katana
+컨버전스|c5cdd23642487bcbee6dd4ff|wave|ring||b2d5|
+아야카시|1a1919332f2d4b4745d97974|swirl|spike||b3||코기츠네|2321214f4a48716967d9c3bd|katana
+전략-사탕|642d47ab5bbae4c2dbe971ff|dots|toy|.1|83fa|
+하이드로딥|c93331bbc2bcd2b535ffd51d|swirl|none|.1|872a|
+이리디언 쏜|838ec9afbedf6e76a2a4b1ff|solid|wing|.7|874f||이리디언 쏜 검|525581858eafc1cbefc6d2ff|crescent
+폭주|722d2e370c15e0b596ff9668|crystal|none||765|
+적색경보|3933338d0a0bee2726ff0301|solid|none||70f5|
+서지|a0275a525057e26298ff549c|stripe|none||7045|
+달 탐사대|b7b3a7212226b4622f2887ff|stripe|none||74ae|
+모나크|383434928a9a817671d7cae3|solid|none||721d|
+메이지펑크|58473f7a5b49b57c55fe9f5f|solid|ring|.8|73d6||메이지펑크 일렉트로블레이드|6540308d6041c9beb6d98e5b|knife
+중력 우라늄 뉴로블래스터|394b4650a091add0c76cebd5|line|ring||70f6||중력 우라늄 뉴로블래스터 단봉|3e424222222251aaa400fdff|baton
+파노라믹|3351707194dc1eccd500f2ff|cloud|none||70a|
+스톰본|3433321f1d1f907960d9b083|crack|none||74fa|
+웨이레이|a76615c6a039e5eba6ffca3b|crystal|none||2|2만화경 프렌지
+브리치|5d59573e3c3baeaa9dffd68e|solid|none||2|2라그나록커 프렌지
+스카이|887f585f573bd5ba5effd957|brush|none||2|2급강하 프렌지
+블러쉬|54444c1c1b1bdf98beff78ab|paint|none||2fa6|
+전략-시리즈|0046980081d1eaeaed009dff|wave|none||20ad|
+문대시|2e2d2f54393a55ceea3fdcff|swirl|none||2ad5|
+피닉스|f77a39312e2bfcdd52ffa200|flame|none||2|2스핏파이어 프렌지
+네온|34426549619099fce288ffe0|circuit|none||2|2라이브 와이어 프렌지
+데드록|4a595675797bdee2e0fffa5f|line|none||0|0레졸루션 클래식
+바이스|43414e21222ada8e4fff963e|stripe|none||0|0스틸 리졸브 클래식
+믹스|644e63392738eba782ffa979|flame|none||0|0헤드뱅어 클래식
+화이버옵틱|3f4a545c7c8e8ea3ac86bcd9|line|strip||03d6|
+인터그레이드|224d5a3065755a8c9d6cc0dc|circuit|none||0fa6||인터그레이드 검|43413e57818c45727f64bed9|knife
+레이즈|65514a322b28de93563effe8|wood|none|.2|0|0피스톨 클래식
+체임버|7e63649c9aadeee7deffd884|stripe|none||0|0피네스 클래식
+송스틸|7e8385494244f3f3effefff9|marble|wing|.8|0ad||송스틸|54585a979c96ecefebfafff9|katana
+케이/오|2e2e3586a2b377eed868ffe4|grad|none||0|0화기 클래식
+리프랙트릭스|dea38f957a76ece8dfffb9a0|crystal|none||0a5|
+세이지|0c7d552ea87f9ad1b735f8b5|wave|none||0|0파이널 챔버 클래식
+VCT x 100T|482c2aba1d1bf7f7f7ff1512|facet|none||0|
+VCT x AG|5d00021e1413ad0c0bffbf00|facet|none||0|
+VCT x BBL|c58528e6c13afcf688ffd331|facet|none||0|
+VCT x BLD|3d2627d71e25d9888aff111a|facet|none||0|
+VCT x BLG|274b7539b5e279eefd30c8ff|facet|none||0|
+VCT x C9|228bdf5db5e2b1d6ec1f9bff|facet|none||0|
+VCT x DFM|494b5318181a00a5f800aaff|facet|none||0|
+VCT x DRG|2562e11c282a67f35f1aff00|facet|none||0|
+VCT x DRX|808eb52927afdce6f42c28ff|facet|none||0|
+VCT x EDG|470d14aa0f1bf6b560ffaf48|facet|none||0|
+VCT x EG|1828701618241f34df001cff|facet|none||0|
+VCT x FNC|e759002119179d4c2dff6200|facet|none||0|
+VCT x FPX|d21016241316f40004ff0004|facet|none||0|
+VCT x FUR|3534331a1919fdfdfde0ddd9|facet|none||0|
+VCT x FUT|261a1b690f10f80001ff0001|facet|none||0|
+VCT x G2|363032171414f60000ff0000|facet|none||0|
+VCT x GEN|7e6c412a2612c5a047ffc63e|facet|none||0|
+VCT x GE|1529557d8699f12434ff0014|facet|none||0|
+VCT x GX|1938571c4f861c84e00086ff|facet|none||0|
+VCT x JDG|2116155f1b1bf10001ff0001|facet|none||0|
+VCT x KC|223759191d293590d31ea0ff|facet|none||0|
+VCT x KOI|3713791b1722897ce78474ff|facet|none||0|
+VCT x KRÜ|ec026b4e2a36a4244fff0073|facet|none||0|
+VCT x LEV|1c50831b2a3527a5d600feff|facet|none||0|
+VCT x LOUD|182118383d3600f20100ff01|facet|none||0|
+VCT x M8|26262353514eb092acdeff00|facet|none||0|
+VCT x MIBR|27385534537af9e800ffee00|facet|none||0|
+VCT x NAVI|413d321f1d17dcc518fffd00|facet|none||0|
+VCT x NOVA|522c5f28171bbe64e0ffec00|facet|none||0|
+VCT x NRG|5755531b1a1a9e9d9cfffefd|facet|none||0|
+VCT x PRX|281c3c3e388fec3c99ff1e95|facet|none||0|
+VCT x RRQ|ef92009f4900d38d3aff9c00|facet|none||0|
+VCT x SEN|d51e242f1516f7787dff1b22|facet|none||0|
+VCT x T1|d000034c0c0eeeecf2ff0004|facet|none||0|
+VCT x TE|0077e80c3d94ecf3f60083ff|facet|none||0|
+VCT x TEC|ee040aa10a0baea7a8ff0006|facet|none||0|
+VCT x TH|5c4d301c1710f9f9f6f9dd94|facet|none||0|
+VCT x TL|1a314d2d5288f3f2f03d7cd9|facet|none||0|
+VCT x TLN|462e30822131f00241ff0044|facet|none||0|
+VCT x TS|4d361b745c3bfaed6cffef54|facet|none||0|
+VCT x TYL|df0002291213e9e8ecff0002|facet|none||0|
+VCT x VIT|201f103e3e23fdfd00ffff00|facet|none||0|
+VCT x WOL|ddab006e5300e4e6e9ffc600|facet|none||0|
+VCT x ZETA|3b3f311c1c1af8f8f7a0d922|facet|none||0|
+VCT x 100T|f2f4e7312f29ccc5a5007bff|facet|none||0|0VCT25 x 100T 클래식
+VCT x 2G|5c2ef11b1729e3e1e45a28ff|facet|none||0|0VCT25 x 2G 클래식
+VCT x AG|89714f4f110cef0006ff0007|facet|none||0|0VCT25 x AG 클래식
+VCT x APK|de7000202540f0f0f1ff8000|facet|none||0|0VCT25 x APK 클래식
+VCT x BBL|f3f2eeb07c16efc93bffd01c|facet|none||0|0VCT25 x BBL 클래식
+VCT x BLG|f05884ddd1d87decf600fdff|facet|none||0|0VCT25 x BLG 클래식
+VCT x BOOM|f2f1f3120e0eb6b2b7ff1e2c|facet|none||0|0VCT25 x BOOM 클래식
+VCT x C9|1b466e0a69baf9f9f8008aff|facet|none||0|0VCT25 x C9 클래식
+VCT x DFM|f1f1f1303461b4b5c000feff|facet|none||0|0VCT25 x DFM 클래식
+VCT x DRG|50ea2d183613f8f9f250ff29|facet|none||0|0VCT25 x DRG 클래식
+VCT x DRX|0005ea1a267c108cf60005ff|facet|none||0|0VCT25 x DRX 클래식
+VCT x EDG|eeab2d822316eeead8ffb428|facet|none||0|0VCT25 x EDG 클래식
+VCT x EG|00e4c60025770058bb00ffde|facet|none||0|0VCT25 x EG 클래식
+VCT x FNC|d32f0eed1481f9ae33ff0381|facet|none||0|0VCT25 x FNC 클래식
+VCT x FPX|5d52492f2a27faf9f9ffa448|facet|none||0|0VCT25 x FPX 클래식
+VCT x FUR|131d3602298a0058ea0060ff|facet|none||0|0VCT25 x FUR 클래식
+VCT x FUT|00f2f10958590dc3c600fffe|facet|none||0|0VCT25 x FUT 클래식
+VCT x G2|efd597edece6d8a677ffb977|facet|none||0|0VCT25 x G2 클래식
+VCT x GEN|21201d4c4430e5e1dbffcf56|facet|none||0|0VCT25 x GEN 클래식
+VCT x GE|dc0038181a31006bf6006eff|facet|none||0|0VCT25 x GE 클래식
+VCT x GX|345b9a2179e3a3c7f100d6ff|facet|none||0|0VCT25 x GX 클래식
+VCT x JDG|ee000c564746b22831ff000d|facet|none||0|0VCT25 x JDG 클래식
+VCT x KC|635acf8a80e782ecfc6debff|facet|none||0|0VCT25 x KC 클래식
+VCT x KOI|e0bd7834556b259cdd05a7ff|facet|none||0|0VCT25 x KOI 클래식
+VCT x KRÜ|f6f3f4e5278ba7265dff1a92|facet|none||0|0VCT25 x KRÜ 클래식
+VCT x LEV|002744004c8237ceee17d6ff|facet|none||0|0VCT25 x LEV 클래식
+VCT x LOUD|04da12028011ebf0eb00ff11|facet|none||0|0VCT25 x LOUD 클래식
+VCT x M8|a7e104659103eefb63bcff00|facet|none||0|0VCT25 x M8 클래식
+VCT x MIBR|17293ee8e9e9efe704fff600|facet|none||0|0VCT25 x MIBR 클래식
+VCT x NAVI|f2ee00454543ada410fffb00|facet|none||0|0VCT25 x NAVI 클래식
+VCT x NOVA|634092ecd24ef5ebf0ffe146|facet|none||0|0VCT25 x NOVA 클래식
+VCT x NRG|ef5500b72900feba00ffba00|facet|none||0|0VCT25 x NRG 클래식
+VCT x NS|e82526242020e5785bff000a|facet|none||0|0VCT25 x NS 클래식
+VCT x PRX|f55bf0271f59d30b00ff0d00|facet|none||0|0VCT25 x PRX 클래식
+VCT x RRQ|ecbb006d4e22f9f9f7ffcb00|facet|none||0|0VCT25 x RRQ 클래식
+VCT x SEN|dd3c1e870004f9855eff0006|facet|none||0|0VCT25 x SEN 클래식
+VCT x T1|76060fbf0a18fbf9f9ff0014|facet|none||0|0VCT25 x T1 클래식
+VCT x TE|f8e53336385ed59f3affeb2c|facet|none||0|0VCT25 x TE 클래식
+VCT x TEC|f4f3eeacb0ac26b58b11feb7|facet|none||0|0VCT25 x TEC 클래식
+VCT x TH|f2f1ebc4c1bcf9ec95ffd25d|facet|none||0|0VCT25 x TH 클래식
+VCT x TL|efab000b3a9413abf9ffb700|facet|none||0|0VCT25 x TL 클래식
+VCT x TLN|e81a4e2f1f28e1c3dcff144f|facet|none||0|0VCT25 x TLN 클래식
+VCT x TS|1e1e1e41403ffbfbfafffcf9|facet|none||0|0VCT25 x TS 클래식
+VCT x TYL|2b11126d2021cb4048ff303d|facet|none||0|0VCT25 x TYL 클래식
+VCT x VIT|ece95d444433f2f200fffe00|facet|none||0|0VCT25 x VIT 클래식
+VCT x WOL|f7c8231d1b18d0932bffcc1b|facet|none||0|0VCT25 x WOL 클래식
+VCT x XLG|142a44374e68fbfcfc6bffe3|facet|none||0|0VCT25 x XLG 클래식
+VCT x ZETA|f7f6f53f4738c2f200ccff00|facet|none||0|0VCT25 x ZETA 클래식
+VCT x 100T|100f0e083425f6f18ffffa81|facet|none||0|0VCT26 x 100T 클래식
+VCT x AG|4f1f301c1617b21856ff00fa|facet|none||0|0VCT26 x AG 클래식
+VCT x BBL|311c46140d19f4ec62fff54a|facet|none||0|0VCT26 x BBL 클래식
+VCT x BLG|0743650b1824f897eb10ceff|facet|none||0|0VCT26 x BLG 클래식
+VCT x C9|00334f05151f005d8a00b0ff|facet|none||0|0VCT26 x C9 클래식
+VCT x DFM|231c650b091a2059d30051ff|facet|none||0|0VCT26 x DFM 클래식
+VCT x DRG|151817044e3ef7f6f600d9af|facet|none||0|0VCT26 x DRG 클래식
+VCT x DRX|1a22440e101af6f9fd2558ff|facet|none||0|0VCT26 x DRX 클래식
+VCT x EDG|333130131212faad00ffb000|facet|none||0|0VCT26 x EDG 클래식
+VCT x EG|1707292c1d498477a244ff9c|facet|none||0|0VCT26 x EG 클래식
+VCT x FNC|4c332c291e1af81500ff1500|facet|none||0|0VCT26 x FNC 클래식
+VCT x FPX|5d25180e1415a47241ff0000|facet|none||0|0VCT26 x FPX 클래식
+VCT x FS|41322a181413faa500ffa800|facet|none||0|0VCT26 x FS 클래식
+VCT x FUR|3433321414150034fc0035ff|facet|none||0|0VCT26 x FUR 클래식
+VCT x FUT|1a3c4d081a1b00f2f200feff|facet|none||0|0VCT26 x FUT 클래식
+VCT x G2|2a1142160d19d1001cff0022|facet|none||0|0VCT26 x G2 클래식
+VCT x GEN|403c30181716f7ec71fff25b|facet|none||0|0VCT26 x GEN 클래식
+VCT x GE|00316f00132b007be1008bff|facet|none||0|0VCT26 x GE 클래식
+VCT x GX|11171f373b400098f5009fff|facet|none||0|0VCT26 x GX 클래식
+VCT x JDG|4016171a0b0c15a8b900e5ff|facet|none||0|0VCT26 x JDG 클래식
+VCT x KC|1c1717423a39f40002ff0002|facet|none||0|0VCT26 x KC 클래식
+VCT x KRÜ|331327140f11e5d183ff008d|facet|none||0|0VCT26 x KRÜ 클래식
+VCT x LEV|2238490a151f00f7f700ffff|facet|none||0|0VCT26 x LEV 클래식
+VCT x LOUD|15191627382cf9fafa7bd999|facet|none||0|0VCT26 x LOUD 클래식
+VCT x M8|4227421b0f19f900f9ff00ff|facet|none||0|0VCT26 x M8 클래식
+VCT x MIBR|03101b1453630a9ab100d6f8|facet|none||0|0VCT26 x MIBR 클래식
+VCT x NAVI|151414424240e2dc00fff900|facet|none||0|0VCT26 x NAVI 클래식
+VCT x NOVA|35085d0e06176301ec6b00ff|facet|none||0|0VCT26 x NOVA 클래식
+VCT x NRG|3a2a251a1413fc0a00ff0a00|facet|none||0|0VCT26 x NRG 클래식
+VCT x NS|171211381e1cef0004ff0005|facet|none||0|0VCT26 x NS 클래식
+VCT x NV|1817193d3c3ff7f7f6224fd9|facet|none||0|0VCT26 x NV 클래식
+VCT x PCF|1c3a400d16183f91a652e2ff|facet|none||0|0VCT26 x PCF 클래식
+VCT x PRX|2a074d130424f900fafe00ff|facet|none||0|0VCT26 x PRX 클래식
+VCT x RRQ|34291be19c00755013ffb100|facet|none||0|0VCT26 x RRQ 클래식
+VCT x SEN|1813162f3039ed0002ff0002|facet|none||0|0VCT26 x SEN 클래식
+VCT x T1|190f0e312322f80000ff0000|facet|none||0|0VCT26 x T1 클래식
+VCT x TE|162c46081520aa6d13ee8e00|facet|none||0|0VCT26 x TE 클래식
+VCT x TEC|2c382f13161424f9a800ff9e|facet|none||0|0VCT26 x TEC 클래식
+VCT x TH|691f3716070cc7577bff558c|facet|none||0|0VCT26 x TH 클래식
+VCT x TL|2626380f0e12007cef0084ff|facet|none||0|0VCT26 x TL 클래식
+VCT x TS|3623680e0c15735feaff007d|facet|none||0|0VCT26 x TS 클래식
+VCT x TYL|1410113d2b2eb83553ff285a|facet|none||0|0VCT26 x TYL 클래식
+VCT x VIT|2f2e24151414f4f3f3d9d941|facet|none||0|0VCT26 x VIT 클래식
+VCT x VL|17190e37371ef4f6edffdd4d|facet|none||0|0VCT26 x VL 클래식
+VCT x WOL|151420302d41f4c163ffc04d|facet|none||0|0VCT26 x WOL 클래식
+VCT x XLG|264c4e0c1313defdd47ed3dc|facet|none||0|0VCT26 x XLG 클래식
+VCT x ZETA|333230161515fbfbfadaff20|facet|none||0|0VCT26 x ZETA 클래식
+클로브|4093ad36469587c0e055d0f7|grad|none||3|3플러터 고스트
+셀레스티아|4f3848785240d2ab8effc79d|star|gem|.7|3f65|
+사이퍼|6f5b4ca99685dacebdf9dac0|solid|none||3|3허쉬 고스트
+아스트라|4b4143ac39b8d09157ec3fff|stripe|none||3|3이클립스 고스트
+소버린|f1ece2d9a441f3c65affd98a|solid|wing|.9|3ad5||소버린 검|f1ece2d9a441f3c65affd98a|sword
+레이나|534b5f655983ad9cc3dcc1ff|solid|none||3|3벤데타 고스트
+오멘|6e737b3c3b3db2d6dbc7f8ff|marble|none||3|3소울 사일런서 고스트
+하버|413c348b7d456b5f403e98fd|solid|gem||4|4여행자 셰리프
+아이소|5752dd463e6ba7a2ce5e58ff|grad|none||4|4신화 창조자 셰리프
+비토|31303c0cc2ee1780be00ceff|swirl|none||4|4집행자 셰리프
+RGX 11z 프로|88ad38484b46dfe25cfbff4c|line|strip||4e||RGX 11z 프로 카람빗|3a393b595957a2c14cfffa50|karambit
+소바|3260aa2d2b35609eed4c9aff|solid|none||4|4프로텍터 셰리프
+시그니처|1a1f9139d1ebd14cec2ee1ff|swirl|none||4ad5|
+브림스톤|403e3a7978695f5d59fffe4e|solid|none||4|4피스키퍼 셰리프
+클라우드위버|242224d5913ff7f5d6ffa73d|cloud|none||41e5|
+제트|55646f343b46f9fbf9a8c8d9|floral|none||4|4게임 오버 셰리프
+아케인|433b36794b3ccb9d66ffbb68|rune|ring|.8|4|
+요루|424268242539a8ade9acb1ff|crystal|none||4|4죽음의 갈망 셰리프
+테호|4441422c2b2cb58d4cfdbb4f|stripe|none||1|1하드 바겐 쇼티
+게코|464242272425d3d3d1fffffc|paint|none|.1|1|1사이드킥 쇼티
+페이드|33343e555a6f88778ea2acd9|solid|none||1|1악귀 쇼티
+킬조이|b88b17629d90b4c0beffbf17|floral|toy|.1|1|1천재 요원 쇼티
+바이퍼|3337355f725289d25296ff47|scale|none||1|1스네이크 바이트 쇼티
+길잡이|2c2b2b534b42816a4ed9ab73|line|none||1|
+프리즘//리로디드 아웃로|2c2d780f1118687dca6c8dff|grad|none||e|e프리즘//리로디드 아웃로
+VCT LOCK//IN||wave|none||||VCT LOCK//IN 자비|6c27312d2122a6969de6566a|dagger
+프리즘 III||solid|none|.7|||프리즘 III 도끼|e1a30030291efdc800ffca00|axe
+약탈자||swirl|none|.7|||약탈자 버터플라이 나이프|89888d32313bd6d7dbeaecf8|butterfly
+2025 VCT 시즌||solid|none|.8|||2025 VCT 카람빗|3b3b3c6b6968fbfaf8fff3e0|karambit
+2026 VCT 시즌||solid|none|.8|||2026 VCT 인장|aba59e202121faf8f0fffdf3|dagger
+5주년 // 베타 리마스터||floral|none|.9|||5주년 // 베타 리마스터 칼|22834d4e4636eae4b6ffcc63|knife
+점화||flame|none|.8|||점화 부채|f9f292d4ab50f62f45ff0b26|fan`;
+{const wn=['클래식','쇼티','프렌지','고스트','셰리프','스팅어','스펙터','버키','저지','불독','가디언','팬텀','밴달','마샬','아웃로','오퍼레이터','아레스','오딘'],col=h=>[0,6,12,18].map(i=>parseInt(h.substr(i,6),16)),hd=q=>{let h=5381;for(const c of q)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+TC.split('\n').forEach(l=>{const[n,c,p,k,m,ws,od,kn,kc,kg]=l.split('|'),M=m===''?.45:+m,O={};if(od)od.split(';').forEach(q=>O[q[0]]=q.slice(1));for(const q of ws){const w=wn[parseInt(q,18)],nm=O[q]||n+' '+w;SKINS.push({id:'t'+hd(nm),x:.5,n:nm,w,s:'t',t:{c:col(c),p,k,m:M}})}if(kn)SKINS.push({id:'t'+hd(kn),x:.5,n:kn,w:'칼',s:'t',t:{c:col(kc),p,m:M,g:kg}})})}
 let mySkin={};try{const v=JSON.parse(localStorage.getItem('neon_skins')||'{}');for(const k in v)if(SKINS.some(s=>s.id===v[k]&&s.w===k))mySkin[k]=v[k]}catch(e){}
-const skinOf=w=>SKINS.find(s=>s.id===mySkin[w.n]);
+const skinOf=w=>mySkin[w.n]?SKINS.find(s=>s.id===mySkin[w.n]):undefined;
+/* ===== 모음집 스킨: 총 모양은 같이 쓰고, 색·무늬·장식만 모음집마다 다르게 만듦 ===== */
+const TM=(()=>{
+const hx=c=>[c>>16&255,c>>8&255,c&255],mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t],cl=v=>v<0?0:v>1?1:v,sm=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)},T=6.28318;
+const hs2=(i,j,k)=>{const v=Math.sin(i*127.1+j*311.7+k*74.7)*43758.5453;return v-Math.floor(v)},md=(a,n)=>((a%n)+n)%n;
+/* 반복되는 칸 무늬: 가장 가까운 점 / 두 번째 점 */
+const vor=(x,y,n,k)=>{const X=x*n,Y=y*n,i=Math.floor(X),j=Math.floor(Y);let a=9,b=9,id=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const p=md(i+u,n),q=md(j+v,n),d=Math.hypot(i+u+.15+.7*hs2(p,q,k)-X,j+v+.15+.7*hs2(p,q,k+5)-Y);if(d<a){b=a;a=d;id=hs2(p,q,k+9)}else if(d<b)b=d}return[a,b,id]};
+const nz=(x,y,n)=>NF[md(Math.floor(y*256*n),256)*256+md(Math.floor(x*256*n),256)];
+const war=(x,y)=>[x+.05*Math.sin(T*(y*2+.3*Math.sin(T*x))),y+.05*Math.sin(T*(x*2+.2)+1.3*Math.sin(T*y))];
+/* 무늬: (x,y 0~1) → [바탕0~둘째1, 포인트 비율, 빛 비율] */
+const P={
+ solid:(x,y)=>[.12*nz(x,y,1),0,0],
+ grad:(x,y)=>[.5+.5*Math.sin(T*x),0,0],
+ camo:(x,y)=>{const[u,v]=war(x,y),a=nz(u,v,1);return[a>.52?1:0,a>.36&&a<.43?1:0,0]},
+ swirl:(x,y)=>{const w=Math.sin(T*(y*2+.35*Math.sin(T*x)+.2*Math.sin(T*(2*x+y))));return[sm(-.2,.9,w),sm(.86,.99,w),0]},
+ marble:(x,y)=>{const w=Math.abs(Math.sin(T*(x+y)+5*nz(x,y,1)));return[.15*nz(x,y,2),1-sm(.0,.16,w),0]},
+ hex:(x,y)=>{const X=x*8,Y=y*8,r=[1,2],q=(a,b)=>{const u=md(a,1)-.5,v=md(b,2)-1;return[u,v]},A=q(X,Y),B=q(X+.5,Y+1),h=c=>Math.max(Math.abs(c[0]),Math.abs(c[0])*.5+Math.abs(c[1])*.5),d=Math.min(h(A),h(B)),i=hs2(Math.floor(md(X,8)),Math.floor(md(Y,8)),2);return[.25+.35*i,0,sm(.41,.47,d)*.8]},
+ circuit:(x,y)=>{const n=8,i=Math.floor(x*n),j=Math.floor(y*n),u=x*n-i,v=y*n-j,k=hs2(i,j,3),l=k<.4?Math.abs(v-.5):k<.7?Math.abs(u-.5):Math.abs(Math.hypot(u,v)-.5),o=k>.55&&k<.7?Math.hypot(u-.5,v-.5):9;return[.2*k,0,Math.max(1-sm(.03,.07,l),1-sm(.13,.17,o))]},
+ flame:(x,y)=>{const h=.5+.22*Math.sin(T*x*2)+.13*Math.sin(T*x*5+1)+.1*Math.sin(T*(x*3+y)),d=h-y;return[sm(-.03,.03,d),sm(.1,.2,d),sm(.25,.45,d)*.7]},
+ stripe:(x,y)=>{const a=md(x*4+y*4,1);return[a<.5?0:1,a>.5&&a<.58?1:0,0]},
+ line:(x,y)=>{const a=md(y*6+.25*Math.sin(T*x),1);return[0,a<.12?1:0,a>.5&&a<.55?1:0]},
+ dots:(x,y)=>{const a=Math.hypot(md(x*9,1)-.5,md(y*9,1)-.5);return[.5+.5*Math.sin(T*(x+y)),a<.27?1:0,0]},
+ star:(x,y)=>{const[a,,k]=vor(x,y,11,4),n=nz(x,y,1);return[sm(.35,.7,n),sm(.55,.8,nz(y,x,1))*.6,k>.55&&a<.12?1:0]},
+ scale:(x,y)=>{const Y=y*9,j=Math.floor(Y),X=x*9+(j%2?.5:0),u=md(X,1)-.5,v=Y-j,d=Math.hypot(u,v*.8);return[sm(.1,.6,d),sm(.52,.6,d),0]},
+ crack:(x,y)=>{const[u,v]=war(x,y),[a,b]=vor(u,v,5,1);return[.25*nz(x,y,2),0,1-sm(.02,.12,b-a)]},
+ crystal:(x,y)=>{const[a,b,k]=vor(x,y,6,7);return[k,b-a<.05?1:0,k>.86?.55:0]},
+ floral:(x,y)=>{let m=0,o=0;const n=4,X=x*n,Y=y*n,i=Math.floor(X),j=Math.floor(Y);for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const p=md(i+u,n),q=md(j+v,n),dx=X-(i+u+.2+.6*hs2(p,q,1)),dy=Y-(j+v+.2+.6*hs2(p,q,2)),r=Math.hypot(dx,dy),R=.24+.2*hs2(p,q,3),e=r/(R*(.72+.28*Math.cos(5*Math.atan2(dy,dx)+6*hs2(p,q,4))));if(e<1)m=1;if(r<R*.24)o=1}return[o?0:m,o,0]},
+ cloud:(x,y)=>{const w=Math.sin(T*(y*3+.5*nz(x,y,1)+.12*Math.sin(T*x*3)));return[sm(-.1,.4,w),sm(.55,.6,w)*(1-sm(.68,.74,w)),0]},
+ brush:(x,y)=>{const a=nz(x*.25,y,4)*.5+.5*nz(x,y,1),e=Math.sin(T*(y+.12*Math.sin(T*x)));return[e>.1?sm(.3,.45,a):0,e<-.7&&a>.45?1:0,0]},
+ grid:(x,y)=>{const a=Math.min(md(x*8,1),md(y*8,1));return[.15,0,a<.07?1:0]},
+ check:(x,y)=>[(Math.floor(x*8)+Math.floor(y*8))%2,0,0],
+ pixel:(x,y)=>{const k=hs2(Math.floor(x*14),Math.floor(y*14),6);return[k>.5?1:0,k>.8?1:0,k>.93?.8:0]},
+ wave:(x,y)=>{const a=md(y*5+.35*Math.sin(T*x*2),1);return[a<.5?a*2:2-a*2,a>.46&&a<.54?1:0,0]},
+ paint:(x,y)=>{const[u,v]=war(x,y),[a,,k]=vor(u,v,4,12);return[a<.42&&k<.5?1:0,a<.38&&k>=.5&&k<.8?1:0,a<.3&&k>=.86?.6:0]},
+ wood:(x,y)=>{const w=Math.sin(T*(y*7+.5*nz(x*.25,y,1)+.15*Math.sin(T*x)));return[.5+.5*w,w>.93?.6:0,0]},
+ tiger:(x,y)=>{const w=Math.sin(T*(x*5+.35*Math.sin(T*y*2)+.6*nz(x,y,1)));return[w>.35+.5*Math.abs(Math.sin(T*y))?1:0,0,0]},
+ facet:(x,y)=>{const n=5,X=x*n,Y=y*n,i=Math.floor(X),j=Math.floor(Y),u=X-i,v=Y-j,q=(i+j)%2?u+v<1:u>v,k=hs2(i,j,q?3:9),e=(i+j)%2?Math.abs(u+v-1):Math.abs(u-v);return[k<.62?k*.5:1,k>.86?1:0,0]},
+ rune:(x,y)=>{const n=7,i=Math.floor(x*n),j=Math.floor(y*n),u=x*n-i-.5,v=y*n-j-.5,k=Math.floor(hs2(i,j,8)*4),l=k<1?Math.abs(Math.abs(u)+Math.abs(v)-.3):k<2?Math.min(Math.abs(u),Math.abs(v-.1)):k<3?Math.abs(Math.hypot(u,v)-.26):9;return[.2*nz(x,y,1),0,Math.max(Math.abs(u),Math.abs(v))<.36?1-sm(.03,.07,l):0]}
+};
+const tex=(t)=>{const f=P[t.p]||P.solid,C=t.c.map(hx),S=192,E=document.createElement('canvas');E.width=E.height=S;const em=new Uint8ClampedArray(S*S*4),a=canvasTex(S,(g,s)=>putPix(g,s,(x,y)=>{const[m,p,e]=f(x/s,y/s);let c=mix(mix(C[0],C[1],cl(m)),C[2],cl(p));c=mix(c,C[3],cl(e));const i=(y*s+x)*4,k=cl(e);em[i]=C[3][0]*k;em[i+1]=C[3][1]*k;em[i+2]=C[3][2]*k;em[i+3]=255;return c}));a.encoding=THREE.sRGBEncoding;E.getContext('2d').putImageData(new ImageData(em,S,S),0,0);const b=new THREE.CanvasTexture(E);b.wrapS=b.wrapT=THREE.RepeatWrapping;b.encoding=THREE.sRGBEncoding;const r=t.r||1;a.repeat.set(r,r);b.repeat.set(r,r);return[a,b]};
+/* 재질: m 0=플라스틱 1=금속 */
+const mats=t=>{const[A,E]=tex(t),M=t.m===undefined?.45:t.m,V={vertexColors:true},c=t.c,li=(h,k)=>new THREE.Color(h).multiplyScalar(k).getHex(),R=.5-.2*M,done={};
+ const mk={
+  body:()=>rimMat(stdMat(0xffffff,R,M*.8,{...V,map:A,emissive:0xffffff,emissiveMap:E,emissiveIntensity:.9,envMapIntensity:1.15}),c[3],.12,3),
+  sec:()=>stdMat(c[1],R,M,{...V,envMapIntensity:1.3}),acc:()=>stdMat(c[2],.28,Math.max(.5,M),{...V,envMapIntensity:1.6}),
+  dark:()=>stdMat(li(c[1],.35),.7,.2,V),glow:()=>stdMat(c[3],.3,0,{emissive:c[3],emissiveIntensity:.9}),hole:()=>new THREE.MeshStandardMaterial({color:0x08080b,roughness:.8})},
+  sl={a:'body',k:'body',l:'body',f:'sec',s:'acc',b:'acc',p:'dark',e:'glow',g:'glow',d:'hole',x:'acc',y:'glow',w:'body',v:'sec'};
+ return m=>{const k=sl[m]||'body';return done[k]||(done[k]=mk[k]())}};
+/* 총마다 옆모습을 재 두고(위·아래 선, 두께) 그 위에 장식을 얹음 */
+const prof={};
+function side(n){if(prof[n])return prof[n];gunParts(wById(n));const o=gunGeo[GKEY(wById(n))],Q=.01,f0=-.7,N=240,H=80,y0=-.4,top=new Float32Array(N).fill(-9),bot=new Float32Array(N).fill(9),W=new Float32Array(N*H);
+ for(const m in o){if(m==='t'||!o[m].attributes)continue;const p=o[m].attributes.position.array;for(let i=0;i<p.length;i+=9){const F=[-p[i+2],-p[i+5],-p[i+8]],Y=[p[i+1],p[i+4],p[i+7]],X=Math.max(Math.abs(p[i]),Math.abs(p[i+3]),Math.abs(p[i+6]));for(let e=0;e<3;e++){const a=e,b=(e+1)%3,L=Math.max(1,Math.ceil(Math.max(Math.abs(F[a]-F[b]),Math.abs(Y[a]-Y[b]))/Q*1.5));for(let k=0;k<=L;k++){const u=k/L,f=F[a]+(F[b]-F[a])*u,y=Y[a]+(Y[b]-Y[a])*u,j=Math.round((f-f0)/Q),h=Math.round((y-y0)/Q);if(j<0||j>=N)continue;if(y>top[j])top[j]=y;if(y<bot[j])bot[j]=y;if(h>=0&&h<H&&X>W[h*N+j])W[h*N+j]=X}}}}
+ let a=0,b=N-1;while(a<N&&top[a]<-1)a++;while(b>0&&top[b]<-1)b--;const J=f=>Math.max(a,Math.min(b,Math.round((f-f0)/Q)));
+ return prof[n]={a:f0+a*Q,b:f0+b*Q,top:f=>top[J(f)],bot:f=>bot[J(f)],w:(f,y)=>{const j=J(f),h=Math.max(1,Math.min(H-2,Math.round((y-y0)/Q)));let m=0;for(let v=-3;v<4;v++)for(let u=-3;u<4;u++){const q=(h+v),r=j+u;if(q>=0&&q<H&&r>=0&&r<N)m=Math.max(m,W[q*N+r])}return m}}}
+const long=n=>side(n).b-side(n).a;
+/* 장식 */
+const K={
+ none:()=>{},
+ spike:(q,s,z)=>{for(let i=0;i<5;i++){const f=s.a+z*(.2+.13*i),y=s.top(f)-.006,h=z*(.035+.02*(i%2));q.X([[f-.022*z,y],[f+.03*z,y],[f+.055*z,y+h]],.014,'x',{b:.002})}const f=s.b-.02*z,y=MZ(s);for(const d of[1,-1])q.X([[f-.05*z,y+d*.012],[f-.02*z,y+d*.05*z],[f+.06*z,y+d*.016],[f,y+d*.01]],.014,'x',{b:.002})},
+ fin:(q,s,z)=>{const f0=s.a+z*.3,f1=s.a+z*.62,y=(s.top(f0)+Math.max(s.bot(f0),s.top(f0)-.12))/2,w=s.w(f0+.1*z,y);for(const d of[1,-1])q.X([[f0,y-.012],[f0+.05*z,y+.02],[f1,y+.014],[f1+.05*z,y],[f1-.03*z,y-.016]],.01,'x',{x:d*(w+.002),b:.002}).X([[f0+.05*z,y-.003],[f0+.06*z,y+.006],[f1,y+.004],[f1-.01,y-.004]],.012,'y',{x:d*(w+.004),b:.001});const t=s.a+z*.32;q.X([[t,s.top(t)-.006],[t+.03*z,s.top(t+.03*z)+.03*z],[t+.2*z,s.top(t+.2*z)+.008],[t+.22*z,s.top(t+.22*z)-.006]],.012,'x',{b:.002})},
+ strip:(q,s,z)=>{const f0=s.a+z*.28,f1=s.a+z*.6,y=s.top(f0+.05)-.045*Math.min(1,z),w=s.w((f0+f1)/2,y);for(const d of[1,-1])for(let i=0;i<2;i++)q.B(f0+i*.03,f1-i*.05,y-i*.018-.003,y-i*.018+.003,.006,'y',{x:d*(w+.001),b:.001})},
+ ring:(q,s,z)=>{const y=MZ(s),r0=Math.max(.022,s.w(s.b-.12*z,y));for(let i=0;i<3;i++){const g=new THREE.TorusGeometry(r0+.012-.002*i,.0045,8,24);g.translate(0,y,-(s.b-(.05+i*.05)*z));(q.G[i%2?'x':'y']=q.G[i%2?'x':'y']||[]).push([g.toNonIndexed(),0])}},
+ gem:(q,s,z)=>{const y=s.top(s.a+z*.4)-.035,w=s.w(s.a+z*.4,y);for(const d of[1,-1]){const g=new THREE.OctahedronGeometry(.024*Math.min(1,z+.2));g.scale(.5,1,1.3);g.translate(d*(w+.002),y,-(s.a+z*.4));(q.G.y=q.G.y||[]).push([g.index?g.toNonIndexed():g,0]);const h=new THREE.TorusGeometry(.03*Math.min(1,z+.2),.004,6,20);h.rotateY(Math.PI/2);h.translate(d*(w+.002),y,-(s.a+z*.4));(q.G.x=q.G.x||[]).push([h.toNonIndexed(),0])}},
+ crystal:(q,s,z)=>{for(let i=0;i<7;i++){const f=s.a+z*(.18+.075*i),y=s.top(f)-.01,h=(.028+.03*hs2(i,3,1))*z,g=new THREE.ConeGeometry(.012*(.7+hs2(i,1,2)),h,5);g.translate(0,h/2,0);g.rotateX((hs2(i,2,4)-.6)*.9);g.rotateZ((hs2(i,5,4)-.5)*.6);g.translate((hs2(i,7,1)-.5)*.02,y,-f);(q.G[i%3?'y':'x']=q.G[i%3?'y':'x']||[]).push([g.toNonIndexed(),0])}},
+ dragon:(q,s,z)=>{for(let i=0;i<8;i++){const f=s.a+z*(.12+.07*i),y=s.top(f)-.006,h=z*(.05-.004*i);q.X([[f,y],[f+.045*z,y],[f-.012*z,y+h]],.012,'x',{b:.002})}const f=s.b-.1*z,y=MZ(s),w=s.w(f,y);for(const d of[1,-1])q.X([[f+.08*z,y+.012],[f-.02*z,y+.02],[f-.12*z,y+.075*z],[f-.05*z,y+.0]],.01,'x',{x:d*(w+.004),b:.002}).L(f+.05*z,y+.012,.006,.006,'y',{x:d*(w+.003)})},
+ wing:(q,s,z)=>{const f=s.a+z*.42,y=s.top(f)-.03,w=s.w(f,y);for(const d of[1,-1])for(let i=0;i<3;i++)q.X([[f-i*.02*z,y-i*.014],[f-.05*z-i*.03*z,y+.03*z-i*.018],[f-.22*z+i*.035*z,y+.035*z-i*.022],[f-.08*z-i*.01,y-.008-i*.014]],.007,i%2?'v':'x',{x:d*(w+.004-i*.001),b:.0015})},
+ plate:(q,s,z)=>{const f0=s.a+z*.3,f1=s.a+z*.55,y1=s.top(f0+.06)-.012,y0=Math.max(s.bot(f0+.04),y1-.075),w=Math.max(s.w(f0+.04,(y0+y1)/2),s.w(f1-.04,(y0+y1)/2));for(const d of[1,-1])q.X([[f0,y0+.01],[f0+.02,y1],[f1-.03,y1],[f1,y1-.02],[f1-.02,y0]],.008,'v',{x:d*(w+.002),b:.002}).B(f0+.03,f1-.05,y1-.014,y1-.008,.01,'x',{x:d*(w+.003),b:.001})},
+ toy:(q,s,z)=>{for(let i=0;i<3;i++){const f=s.a+z*(.3+.14*i),y=s.top(f),g=new THREE.SphereGeometry(.018,14,10);g.translate(0,y+.008,-f);const m=['x','y','v'][i];(q.G[m]=q.G[m]||[]).push([g.toNonIndexed(),0])}const g=new THREE.TorusGeometry(Math.max(.024,s.w(s.b-.04*z,MZ(s))+.008),.009,8,20);g.translate(0,MZ(s),-(s.b-.02));(q.G.x=q.G.x||[]).push([g.toNonIndexed(),0])},
+ leaf:(q,s,z)=>{for(let i=0;i<6;i++){const f=s.a+z*(.2+.1*i),y=s.top(f)-.05,w=s.w(f,y);for(const d of[1,-1])q.X([[f,y],[f+.02,y+.016],[f+.055,y+.014],[f+.035,y-.006]],.005,i%2?'x':'v',{x:d*(w+.003),b:.001})}}
+};
+let mzN='';const MZ=()=>MUZ[GKEY(wById(mzN))][1];
+const kitGeo={};
+function kit(n,k){const id=n+k;if(kitGeo[id])return kitGeo[id];const q=gunBuilder();mzN=n;const s=side(n);(K[k]||K.none)(q,s,Math.max(.55,s.b-s.a));const o={};for(const m in q.G)if(m!=='_t')o[m]=mergeGun(q.G[m]);return kitGeo[id]=o}
+/* ---------- 근접 무기 모양 ---------- */
+const arc=(cx,cy,r,a,b,n)=>Array.from({length:n+1},(_,i)=>{const t=a+(b-a)*i/n;return[cx+Math.cos(t)*r,cy+Math.sin(t)*r]});
+const grip=(q,a,b,h,w)=>{q.X([[a,-h],[a,h],[b,h],[b,-h]],w,'p',{b:.008});for(let i=0;i<4;i++)q.B(a+(b-a)*(.18+i*.2),a+(b-a)*(.24+i*.2),-h-.002,h+.002,w+.004,'x',{b:.002})};
+const G={
+ knife:q=>{grip(q,-.13,.02,.02,.034);q.X([[.02,-.032],[.02,.032],[.036,.032],[.036,-.032]],.03,'x',{b:.004}).X([[.036,.022],[.25,.024],[.33,-.004],[.28,-.022],[.036,-.024]],.012,'a',{b:.005}).X([[.05,.0],[.05,.006],[.24,.006],[.25,.0]],.014,'y',{b:.001}).X([[-.15,-.022],[-.15,.022],[-.13,.024],[-.13,-.024]],.036,'x',{b:.004})},
+ dagger:q=>{grip(q,-.13,.01,.017,.03);q.X([[.0,-.055],[.015,.0],[.0,.055],[.03,.03],[.035,.0],[.03,-.03]],.026,'x',{b:.004}).X([[.03,.024],[.12,.016],[.2,.022],[.36,0],[.2,-.022],[.12,-.016],[.03,-.024]],.013,'a',{b:.005}).B(.04,.27,-.003,.003,.015,'y',{b:.001});q.L(-.145,0,.02,.026,'x')},
+ karambit:q=>{const o=arc(.02,-.2,.215,1.5,.05,14),i=arc(.035,-.185,.165,.12,1.5,14);q.X(o.concat(i),.012,'a',{b:.005}).X(arc(.02,-.2,.2,1.3,.4,10).concat(arc(.02,-.2,.194,.4,1.3,10)),.014,'y',{b:.001});grip(q,-.13,.03,.021,.034);const g=new THREE.TorusGeometry(.032,.009,8,24);g.rotateY(Math.PI/2);g.translate(0,0,.165);(q.G.x=q.G.x||[]).push([g.toNonIndexed(),0])},
+ sword:q=>{grip(q,-.17,.0,.016,.028);q.X([[-.005,-.06],[.02,-.05],[.02,.05],[-.005,.06],[.03,.035],[.034,-.035]],.028,'x',{b:.004}).X([[.02,.021],[.52,.019],[.62,-.002],[.52,-.019],[.02,-.021]],.012,'a',{b:.005}).B(.04,.5,-.003,.003,.014,'y',{b:.001}).L(-.185,0,.021,.028,'x')},
+ katana:q=>{grip(q,-.2,.0,.016,.026);const t=arc(.0,-1.6,1.62,1.57,1.17,14),b=arc(.0,-1.6,1.585,1.19,1.57,14);q.X(t.concat(b),.011,'a',{b:.004}).X(arc(0,-1.6,1.594,1.55,1.22,12).concat(arc(0,-1.6,1.59,1.22,1.55,12)),.013,'y',{b:.001}).C(-.002,.01,0,.042,'x',{seg:20})},
+ axe:q=>{q.X([[-.2,-.016],[-.2,.014],[.3,.016],[.3,-.014]],.026,'p',{b:.006}).X([[.17,.02],[.13,.11],[.2,.14],[.31,.135],[.35,.1],[.29,.02]],.022,'a',{b:.007}).X([[.13,.11],[.2,.14],[.31,.135],[.35,.1],[.36,.125],[.31,.162],[.19,.166],[.115,.13]],.01,'y',{b:.003}).X([[.19,-.014],[.24,-.075],[.27,-.014]],.02,'x',{b:.004}).B(.16,.31,-.02,.022,.034,'x',{b:.004}).B(-.21,-.18,-.02,.018,.032,'x')},
+ hammer:q=>{q.X([[-.2,-.016],[-.2,.016],[.24,.016],[.24,-.016]],.028,'p',{b:.006}).B(.2,.33,-.11,.11,.085,'a',{b:.012}).B(.21,.32,.1,.13,.095,'x',{b:.006}).B(.21,.32,-.13,-.1,.095,'x',{b:.006}).B(.225,.305,-.02,.02,.09,'y',{b:.004}).B(-.21,-.18,-.021,.021,.034,'x')},
+ scythe:q=>{q.X([[-.25,-.013],[-.25,.013],[.34,.013],[.34,-.013]],.024,'p',{b:.005});q.X(arc(.32,-.24,.25,1.6,3.0,14).concat(arc(.33,-.2,.18,2.85,1.6,14)),.013,'a',{b:.005}).X(arc(.32,-.24,.252,1.7,2.95,12).concat(arc(.32,-.24,.243,2.95,1.7,12)),.015,'y',{b:.001}).B(.3,.36,-.028,.028,.036,'x',{b:.005}).B(-.27,-.24,-.018,.018,.03,'x')},
+ butterfly:q=>{for(const s of[1,-1]){q.X([[-.15,s*.004],[-.15,s*.024],[.02,s*.026],[.02,s*.004]],.022,'v',{b:.004});for(let i=0;i<4;i++)q.L(-.125+i*.036,s*.014,.0065,.024,'d')}q.B(.01,.035,-.026,.026,.026,'x',{b:.003}).X([[.03,.018],[.22,.02],[.3,-.002],[.24,-.018],[.03,-.02]],.01,'a',{b:.004}).B(.05,.2,-.002,.003,.012,'y',{b:.001})},
+ claw:q=>{grip(q,-.1,.03,.024,.05);for(let i=0;i<3;i++){const y=.034-i*.034;q.X([[.02,y+.012],[.14,y+.02],[.27,y-.012],[.14,y-.004],[.02,y-.012]],.012,i===1?'y':'a',{b:.004,x:(i-1)*.012})}q.B(.01,.035,-.055,.055,.055,'x',{b:.005})},
+ fan:q=>{for(let i=0;i<9;i++){const a=-.75+i*.1875,c=Math.cos(a),s=Math.sin(a),r=.27;q.X([[-.03,-.004],[r*c-.018*s-.03,r*s+.018*c],[(r+.02)*c-.03,(r+.02)*s],[r*c+.018*s-.03,r*s-.018*c]],.007,i%2?'a':'v',{b:.002,x:(i-4)*.0015});q.X([[.17*c-.03,.17*s-.004],[.17*c-.03,.17*s+.004],[r*c-.03,r*s+.003],[r*c-.03,r*s-.003]],.009,'y',{b:.001,x:(i-4)*.0015})}q.L(-.03,0,.016,.03,'x').X([[-.15,-.012],[-.15,.012],[-.03,.012],[-.03,-.012]],.022,'p',{b:.004})},
+ baton:q=>{grip(q,-.15,.02,.018,.034);q.C(.02,.36,0,.017,'a',{seg:18}).C(.02,.035,0,.027,'x',{seg:18}).C(.33,.375,0,.024,'x',{seg:18});for(let i=0;i<3;i++)q.C(.1+i*.07,.115+i*.07,0,.0195,'y',{seg:18})},
+ pick:q=>{q.X([[-.2,-.014],[-.2,.014],[.28,.016],[.28,-.016]],.026,'p',{b:.006}).X([[.25,-.17],[.29,-.05],[.3,.05],[.25,.19],[.235,.05],[.225,-.05]],.024,'a',{b:.007}).B(.21,.31,-.03,.03,.04,'x',{b:.006}).B(.225,.295,-.008,.008,.044,'y',{b:.002})},
+ hook:q=>{q.C(-.2,.2,0,.014,'a',{seg:14}).C(-.215,-.19,0,.02,'x',{seg:14});const g=new THREE.TorusGeometry(.055,.0135,10,24,3.3);g.rotateY(Math.PI/2);g.rotateX(-.05);g.translate(0,-.055,-.2);(q.G.a=q.G.a||[]).push([g.toNonIndexed(),0]);for(let i=0;i<4;i++)q.C(-.14+i*.08,-.125+i*.08,0,.0155,'y',{seg:14})},
+ rope:q=>{for(let i=0;i<4;i++){const g=new THREE.TorusGeometry(.09+.012*(i%2),.008,8,30);g.scale(1,.75+.06*i,1);g.rotateY(Math.PI/2);g.translate((i-1.5)*.011,-.05,-.08-.01*i);(q.G.a=q.G.a||[]).push([g.toNonIndexed(),0])}grip(q,-.13,.0,.016,.03)},
+ crescent:q=>{q.X(arc(.02,0,.19,-1.75,1.75,22).concat(arc(-.03,0,.165,1.45,-1.45,22)),.016,'a',{b:.006}).X(arc(.02,0,.192,-1.5,1.5,20).concat(arc(.02,0,.182,1.5,-1.5,20)),.018,'y',{b:.001}).X([[-.035,-.17],[-.035,.17],[-.005,.17],[-.005,-.17]],.03,'p',{b:.008}).B(-.045,.01,.13,.175,.034,'x',{b:.005}).B(-.045,.01,-.175,-.13,.034,'x',{b:.005})},
+ fist:q=>{q.X([[-.12,-.05],[-.12,.05],[.05,.075],[.16,.065],[.185,.02],[.18,-.05],[.1,-.075],[.0,-.065]],.12,'a',{b:.028}).B(-.16,-.09,-.06,.06,.125,'x',{b:.012}).B(-.02,.08,.055,.085,.07,'v',{b:.01});for(let i=0;i<4;i++)q.B(.15,.2,-.045+i*.03,-.02+i*.03,.1,'x',{b:.006});q.B(-.06,.09,-.006,.006,.128,'y',{b:.002})},
+ bat:q=>{q.C(-.18,.02,0,.015,'p',{seg:16}).C(.02,.2,0,.015,'a',{seg:18,r2:.034}).C(.2,.42,0,.034,'a',{seg:18}).C(-.195,-.18,0,.023,'x',{seg:16}).C(.24,.25,0,.0355,'y',{seg:18}).C(.38,.39,0,.0355,'y',{seg:18})},
+ wand:q=>{grip(q,-.15,.0,.014,.028);q.C(.0,.24,0,.011,'v',{seg:14});q.X([[.24,-.012],[.23,-.06],[.28,-.05],[.33,0],[.28,.05],[.23,.06],[.24,.012]],.016,'x',{b:.004});const g=new THREE.OctahedronGeometry(.034);g.translate(0,0,-.275);(q.G.y=q.G.y||[]).push([g.index?g.toNonIndexed():g,0])}
+};
+const knGeo={};const kgeo=k=>{if(knGeo[k])return knGeo[k];const q=gunBuilder();(G[k]||G.knife)(q);const o={};for(const m in q.G)if(m!=='_t')o[m]=mergeGun(q.G[m]);return knGeo[k]=o};
+/* 만들기 / 버리기 */
+const live={};
+function model(sk,to){const g=to||new THREE.Group();let e=live[sk.id];if(!e){const mt=mats(sk.t),L=[];if(sk.w==='칼'){const o=kgeo(sk.t.g);for(const m in o)L.push([o[m],mt(m)])}else{gunParts(wById(sk.w));const o=gunGeo[GKEY(wById(sk.w))];for(const m in o)if(m!=='t')L.push([o[m],mt(m)]);const x=kit(sk.w,sk.t.k||'none');for(const m in x)L.push([x[m],mt(m)])}e=live[sk.id]={L}}
+ e.L.forEach(([a,b])=>{const m=new THREE.Mesh(a,b);m.receiveShadow=true;g.add(m)});return g}
+/* 장착하지 않은 스킨의 재질은 그림을 찍고 나면 비움 */
+function free(sk){const e=live[sk.id];if(!e||mySkin[sk.w]===sk.id)return;new Set(e.L.map(q=>q[1])).forEach(m=>{if(m.map)m.map.dispose();if(m.emissiveMap)m.emissiveMap.dispose();m.dispose()});delete live[sk.id]}
+return{model,free,P,K,G,live}})();
+
 const skinGeo=(()=>{
  /* 선을 따라 얇은 테두리 */
  const edge=(q,p,t,w,m,open)=>{const n=p.length;for(let i=0;i<(open?n-1:n);i++){const a=p[i],b=p[(i+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,ux=dx/l*t*.5,uy=dy/l*t*.5;q.X([[a[0]-ux-uy,a[1]-uy+ux],[a[0]-ux+uy,a[1]-uy-ux],[b[0]+ux+uy,b[1]+uy-ux],[b[0]+ux-uy,b[1]+uy+ux]],w,m,{b:.0012})}return q};
@@ -827,7 +1381,7 @@ const SMAT={
  smoke:m=>{const sw=()=>rimMat(new THREE.MeshStandardMaterial({color:0xffffff,map:swirlT,emissive:0xbfd8e6,emissiveMap:swirlT,emissiveIntensity:.3,roughness:.42,metalness:.1,envMapIntensity:.35}),0xbfe0f0,.3,3),ice=()=>rimMat(stdMat(0x9fb6c2,.22,.55,{emissive:0x9cc4d6,emissiveIntensity:.28,envMapIntensity:1.4}),0xe6f6ff,.8,2);return({s:ice,b:ice,e:ice,g:ice,d:()=>new THREE.MeshStandardMaterial({color:0x050607,roughness:.8})})[m]||sw},
  champ:m=>{const V={vertexColors:true};return({b:()=>stdMat(0xf0ab1c,.26,1,{...V,envMapIntensity:1.8,emissive:0x5a3600,emissiveIntensity:.35}),k:()=>stdMat(0x1a1b1f,.4,.5,{...V,envMapIntensity:1.2}),l:()=>stdMat(0xd4d5da,.55,.1,V),e:()=>stdMat(0xe0203c,.35,.4,{emissive:0xb00820,emissiveIntensity:.35})})[m]}};
 const skinSet={};
-function skinModel(sk,to){const g=to||new THREE.Group();if(!skinSet[sk.id]){const q=gunBuilder(),L=[];skinGeo[sk.id](q);const all=[];for(const m in q.G){if(m==='_t')continue;const geo=mergeGun(q.G[m]);L.push([geo,(SMAT[sk.s](m)||SMAT[sk.s]('k'))()]);if(sk.s==='neon'&&!['d','e','e2','bl'].includes(m))all.push(geo)}
+function skinModel(sk,to){if(sk.t)return TM.model(sk,to);const g=to||new THREE.Group();if(!skinSet[sk.id]){const q=gunBuilder(),L=[];skinGeo[sk.id](q);const all=[];for(const m in q.G){if(m==='_t')continue;const geo=mergeGun(q.G[m]);L.push([geo,(SMAT[sk.s](m)||SMAT[sk.s]('k'))()]);if(sk.s==='neon'&&!['d','e','e2','bl'].includes(m))all.push(geo)}
   /* 네온 테두리: 각진 모서리만 선으로 */
   let ln=null;if(sk.s==='neon'){const P=[];all.forEach(o=>{const e=new THREE.EdgesGeometry(o,46).attributes.position.array;for(let i=0;i<e.length;i++)P.push(e[i])});ln=new THREE.BufferGeometry();ln.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P),3));ln=[ln,new THREE.LineBasicMaterial({color:0xb94dff,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false})]}
   skinSet[sk.id]={L,ln}}
@@ -1886,10 +2440,11 @@ function guardSpike(u,foe,dt){const sx=spk.position.x,sz=spk.position.z,def=foe?
 function roamB(u,foe,dt){const att=foe?!atk:atk,q=u.g.position;u.al=0;
  if(u.cv){const r=goTo(u,u.cv.x,u.cv.z,4.8,dt);if(r===false)return;if(r&&(u.cw-=dt)>0){scan(u,dt,u.lk?u.lk.x:undefined,u.lk?u.lk.z:undefined);return}u.cv=null}
  if(planted){const near=Math.hypot(q.x-spk.position.x,q.z-spk.position.z)<16;if(!(att&&near&&u.lt>0&&u.lk)){u.pl=0;return att?guardSpike(u,foe,dt):retake(u,foe,dt)}}
+ if(att&&spkD&&!planted&&spkFetch(foe?bots:allies)===u){u.pl=0;goTo(u,spkD.x,spkD.z,4.8,dt);return}
  if(u.lt>0&&u.lk){u.lt-=dt;u.pl=0;const r=goTo(u,u.lk.x,u.lk.z,4,dt);if(r===null)u.lt=0;else if(r){u.lt=Math.min(u.lt,1.4);scan(u,dt)}return}
  const c=SITES[u.site];
  if(!att){patrol(u,c.x,c.z,MP.A[0],MP.A[1],4.5,dt,1.8,4.8);return}
- const L=foe?bots:allies,car=(foe||pdead&&!allies.some(x=>x.net&&x.hp>0))&&L.find(x=>x.hp>0)===u,d=Math.hypot(q.x-c.x,q.z-c.z);
+ const L=foe?bots:allies,car=spkBy===u,d=Math.hypot(q.x-c.x,q.z-c.z);
  if(car){if(goTo(u,c.x,c.z,4.6,dt)===true||d<2.2){u.vx=u.vz=0;u.pl=(u.pl||0)+dt;if(foe&&Math.floor(u.pl*3)!==Math.floor((u.pl-dt)*3))tone(700+u.pl*200,0,.05,vol3(q.x,q.z,.12),'square');if(u.pl>4&&st==='play'){u.pl=0;doPlant(q.x,q.z,c.n)}}else u.pl=0;return}
  /* 진입 중 잠깐씩 멈춰 살핌 */
  if(d>16&&rt>30){u.ht=(u.ht===undefined?rnd(2,6):u.ht)-dt;if(u.ht<=0){scan(u,dt,c.x,c.z);if(u.ht<-rnd(.5,1.3))u.ht=rnd(3.5,7);return}}
@@ -1902,11 +2457,29 @@ function fightB(u,T,dist,ang,vis,dt){const q=u.g.position,sp=3.3+1.2*botSk(u);u.
  if(dist<5)stepB(u,ang+Math.PI+.7*(u.sd||1),sp,dt,ang);else if(!u.stand)stepB(u,ang+(dist>18?.75:1.57)*(u.sd||1),sp,dt,ang);else{u.vx=(u.vx||0)*.6;u.vz=(u.vz||0)*.6;turnTo(u,ang,14,dt)}
  if(u.jam>.3){u.jam=0;u.sd=-(u.sd||1)}}
 /* 움직임: 이동 속도와 방향에 맞춰 다리를 내딛고, 설치·해체 때는 무릎을 꿇음 */
-function botAnim(dt){for(const L of[bots,allies])for(const u of L){if(u.hp<=0||!u.ch)continue;const q=u.g.position,dx=u.ax===undefined?0:q.x-u.ax,dz=u.ax===undefined?0:q.z-u.az,d=Math.hypot(dx,dz),v=dt>0&&d<1?Math.min(5,d/dt):0,k=Math.min(1,dt*8);u.ax=q.x;u.az=q.z;u.am=(u.am||0)+(Math.min(1,v/4)-(u.am||0))*k;if(d<1)u.wk=(u.wk||0)+d*3.1;u.br=(u.br||0)+dt*1.7;
+function botAnim(dt){spikeView();for(const L of[bots,allies])for(const u of L){if(u.hp<=0||!u.ch)continue;const q=u.g.position,dx=u.ax===undefined?0:q.x-u.ax,dz=u.ax===undefined?0:q.z-u.az,d=Math.hypot(dx,dz),v=dt>0&&d<1?Math.min(5,d/dt):0,k=Math.min(1,dt*8);u.ax=q.x;u.az=q.z;u.am=(u.am||0)+(Math.min(1,v/4)-(u.am||0))*k;if(d<1)u.wk=(u.wk||0)+d*3.1;u.br=(u.br||0)+dt*1.7;
  if(d>1e-4&&d<1){const a=u.g.rotation.y,c=Math.cos(a),s=Math.sin(a);u.mx=(u.mx||0)+((dx*c-dz*s)/d-(u.mx||0))*k;u.mz=(u.mz===undefined?1:u.mz)+((dx*s+dz*c)/d-(u.mz===undefined?1:u.mz))*k}
  u.cr=(u.cr||0)+((u.kneel?1:0)-(u.cr||0))*k;u.ts.value=u.bl>0||u.slow>0?.5:0;poseUnit(u)}}
+/* ===== 스파이크 운반자: 공격팀에서 한 명만 들고, 쓰러지면 그 자리에 떨어짐. 라운드마다 랜덤 ===== */
+let spkBy=null,spkD=null,spkLast=null,spkIdx=-1;const spkBk=makeSpikeModel();spkBk.scale.setScalar(.42);spkBk.visible=false;scene.add(spkBk);
+const spkTeam=()=>atk?[ME,...allies]:bots,spkAl=u=>u===ME?!pdead&&hp>0:u.hp>0,spkPos=u=>u===ME?cam.position:u.g.position;
+function spkNote(t){$('msg').textContent=t;mt=2}
+function takeSpike(u,first){spkBy=u;spkD=null;spkLast=null;spk.visible=false;if(u===ME){spkNote(first?'내가 스파이크 운반자예요':'스파이크를 주웠어요');if(!first)tone(740,0,.12,.12)}else if(!first&&atk)spkNote((u.ag||'아군')+' 스파이크 획득')}
+/* 갈 수 없는 곳(벽·낭떠러지)이면 가장 가까운 바닥으로 */
+function dropSpike(x,z){const fd=bfsTo(SITES[0].x,SITES[0].z),ok=(a,b)=>!hit(a,b,.45)&&fd[cellOf(a,b)]>=0;let X=x,Z=z;if(!ok(x,z))o:for(let r=.5;r<45;r+=.5)for(let k=0;k<16;k++){const a=k/16*6.2832,p=x+Math.cos(a)*r,q=z+Math.sin(a)*r;if(p>0&&q>0&&ok(p,q)){X=p;Z=q;break o}}
+ setDrop(X,Z)}
+function setDrop(x,z){spkBy=null;spkLast=null;spkD={x,z};spk.position.set(x,.01+heavenHeight(x,z),z);spk.visible=true;tone(240,0,.2,vol3(x,z,.2),'square');if(atk)spkNote('스파이크가 떨어졌어요')}
+function spikeC(){if(st!=='play'||planted){spkBy=spkD=null;return}if(NET.guest)return;const L=spkTeam();if(!L.length)return;
+ if(!spkD&&(!spkBy||!L.includes(spkBy))){let i=Math.floor(Math.random()*L.length);if(i===spkIdx&&L.length>1)i=(i+1+Math.floor(Math.random()*(L.length-1)))%L.length;spkIdx=i;takeSpike(L[i],true)}
+ if(spkBy){const p=spkPos(spkBy);if(spkAl(spkBy))spkLast=[p.x,p.z];else{const q=spkLast||[p.x,p.z];dropSpike(q[0],q[1])}}
+ if(spkD)for(const u of L)if(spkAl(u)){const p=spkPos(u);if(Math.hypot(p.x-spkD.x,p.z-spkD.z)<1.5){takeSpike(u);break}}}
+/* 떨어진 스파이크는 가장 가까운 공격 봇 한 명이 주우러 감 */
+function spkFetch(L){let b=null,bd=1e9;for(const u of L){if(u.hp<=0||u.net)continue;const p=u.g.position,d=Math.hypot(p.x-spkD.x,p.z-spkD.z)-(u.ftc?4:0);if(d<bd){bd=d;b=u}}for(const u of L)u.ftc=u===b;return b}
+function spikeView(){const u=spkBy,on=st==='play'&&!planted&&u&&u!==ME&&u.hp>0&&!u.inv&&u.g.visible;spkBk.visible=!!on;if(on){const p=u.g.position,a=u.g.rotation.y;spkBk.position.set(p.x-Math.sin(a)*.27,p.y+.92,p.z-Math.cos(a)*.27);spkBk.rotation.y=a}
+ if(spkD&&!planted&&st==='play')spk.visible=true}
+function spikeHud(){const e=$('spkh'),t=st!=='play'||planted||!atk?'':spkD?'스파이크 떨어짐':spkBy===ME&&!pdead?'스파이크 운반 중':'';if(e.textContent!==t)e.textContent=t;e.style.display=t?'block':'none';e.classList.toggle('dr',!!spkD)}
 function tick(dt){plActive=false;if(!planted){rt-=dt;if(rt<=0&&st==='play')endRound(!atk,'시간 초과')}else{sc-=dt;spikeTick(dt);if(sc<=0&&st==='play'){boom();snd(60,.6,.3);$('fl').style.opacity=1;endRound(atk,'스파이크 폭발!')}}
- const s=atk&&!planted&&!pdead&&SITES.find(s=>Math.hypot(s.x-cam.position.x,s.z-cam.position.z)<5);
+ const s=atk&&!planted&&!pdead&&spkBy===ME&&SITES.find(s=>Math.hypot(s.x-cam.position.x,s.z-cam.position.z)<5);
  const dz2=!atk&&planted&&!pdead&&Math.hypot(spk.position.x-cam.position.x,spk.position.z-cam.position.z)<3;$('pl').style.display=(s||dz2)&&st==='play'?'flex':'none';$('pl').innerHTML=dz2?'스파이크<br>해체(꾹)':'스파이크<br>설치(꾹)';
  if(dz2&&plh&&st==='play'){plt+=dt;plActive=true;plProg=plt/5;plDef=true;if(Math.floor(plt*3)!==Math.floor((plt-dt)*3))tone(520-plt*40,0,.05,.09,'square');$('msg').textContent='해체 중… '+Math.ceil(5-plt);if(plt>=5){addUlt(1);endRound(true,'스파이크 해체!')}}else if(s&&plh&&st==='play'){plt+=dt;plActive=true;plProg=plt/3;plDef=false;if(Math.floor(plt*4)!==Math.floor((plt-dt)*4))tone(700+plt*250,0,.05,.09,'square');$('msg').textContent='설치 중… '+Math.ceil(3-plt);if(plt>=3){addUlt(1);let fx=cam.position.x-Math.sin(yaw)*1.1,fz=cam.position.z-Math.cos(yaw)*1.1;if(hs(fx,fz,.4)){fx=cam.position.x;fz=cam.position.z}doPlant(fx,fz,s.n)}}
  else if(plt>0){plt=0;$('msg').textContent=''}
@@ -1927,7 +2500,7 @@ function startRound(){ME.hist=[];ME._dd=false;roundBuys={w:[],s:[],a:[0,0,0]};if
  const AS=[ps0,...asp],DS=spawns.slice().sort(()=>Math.random()-.5),my=atk?AS:DS;
  bots=(atk?DS:AS).map(s=>mkBot(s.x,s.z));bots.forEach((b,i)=>{b.site=i<3?rsite:SITES.length<3?1-rsite:(rsite+i-2)%3;b.g.rotation.y=(atk?0:Math.PI)+(MP.flip?Math.PI:0)});
  allies.forEach(a=>scene.remove(a.g));allies=my.slice(1).map((s,i)=>{const a=mkBot(s.x,s.z,0x4aa8ff);a.site=i%SITES.length;a.role=['진입','엄호','정찰','후방'][i%4];a.g.rotation.y=(atk?Math.PI:0)+(MP.flip?Math.PI:0);return a});pdead=false;roundPlayerKills=0;clutchFlag=false;jumpT=0;$('chat').innerHTML='';
- cam.position.set(my[0].x,1.7,my[0].z);yaw=(atk?0:Math.PI)+(MP.flip?Math.PI:0);pitch=0;hp=100;rl=0;rcP=rcY=rcN=spread=0;AB.forEach(a=>{a.t=0;if(a.sig){a.ch=a.max;a.rt=0}});clearAgentObjects();assignAgents();aiBuy();spawnOrbs();if(rd>1)addUlt(1);prep=20;st='play';planted=false;spk.visible=false;rt=100;plt=0;smokes.forEach(s=>scene.remove(s.m));smokes=[];
+ cam.position.set(my[0].x,1.7,my[0].z);yaw=(atk?0:Math.PI)+(MP.flip?Math.PI:0);pitch=0;hp=100;rl=0;rcP=rcY=rcN=spread=0;AB.forEach(a=>{a.t=0;if(a.sig){a.ch=a.max;a.rt=0}});clearAgentObjects();assignAgents();aiBuy();spawnOrbs();if(rd>1)addUlt(1);prep=20;st='play';planted=false;spk.visible=false;spkBy=spkD=null;rt=100;plt=0;smokes.forEach(s=>scene.remove(s.m));smokes=[];
  if(dead){wMain=null;wSide=WP[0];sh=0}dead=false;wp=wMain||wSide;wAm.clear();ammo=wp.mag;setGun();adsOn=false;knOn=false;ulT=0;ultState=null;$('ultp').style.display='none';renderBuy();$('buy').style.display='none';buyT=2.5;buyBanner()}
 /* 중간 상단 배너: 승리·패배·무결점 플레이(이유) / 구매 단계 / 공수 교대 예고 */
 let buyT=0;const buying=()=>st==='play'&&prep>3,buyOpen=()=>$('buy').style.display==='flex';
@@ -2282,7 +2855,7 @@ function stepTick(d,ground){if(!ground||d<1e-4){stepD=1.5;return}stepD+=d;if(ste
 /* 적 발소리: FOE_R(m) 안에서 움직이는 적만. 가까울수록 크고, 적이 있는 쪽 귀에서 들림. 벽 너머도 들림 */
 const FOE_R=22,FOE_VOL=.9;
 function foeSteps(){const p=cam.position,rx=Math.cos(yaw),rz=-Math.sin(yaw);for(const b of bots){const q=b.g.position,d=b.stX===undefined?0:Math.hypot(q.x-b.stX,q.z-b.stZ);b.stX=q.x;b.stZ=q.z;if(b.hp<=0||d>1){b.stD=0;continue}if(d<1e-4)continue;b.stD=(b.stD||0)+d;if(b.stD<1.5)continue;b.stD%=1.5;const dx=q.x-p.x,dz=q.z-p.z,l=Math.hypot(dx,dz);if(l<FOE_R)playStep(FOE_VOL*Math.pow(1-l/FOE_R,1.4),l>.5?(dx*rx+dz*rz)/l*.85:0)}}
-function update(dt){
+function update(dt){spikeC();
  if(st==='play'){tickAgentEffects(dt);tickAbilityWalls(dt);tickUltimate(dt);
   if(!pdead&&!clutchFlag&&allies.length&&allies.every(a=>a.hp<=0)&&bots.some(b=>b.hp>0)){clutchFlag=true;$('msg').textContent='클러치 상황!';mt=2;aiChat('clutch')}
   if(jumpT>0){jumpT=Math.max(0,jumpT-dt);cam.position.y=1.7+heavenHeight(cam.position.x,cam.position.z)+Math.sin(Math.PI*(1-jumpT/.72))*1.25;if(jumpT===0)cam.position.y=1.7+heavenHeight(cam.position.x,cam.position.z);}
@@ -2336,7 +2909,7 @@ for(let i=finishers.length-1;i>=0;i--){const f=finishers[i];f.t+=dt;const k=f.t;
 
  if(phOrb&&gun.visible){phOrb.rotation.y+=dt*4;phOrb.rotation.x+=dt*2.2;phOrb.scale.setScalar(1+Math.sin(performance.now()*.006)*.12);if(phHalo)phHalo.rotation.x+=dt*3}
  $('scp').style.display=sc2?'block':'none';$('ch').style.display=sc2?'none':'block';FP.tick(dt)}
- if(++mmF%4===0){drawMini();teamHud();revealTick();if(sbOn)renderSB();const zn=zoneName(cam.position.x,cam.position.z);let guide='';if(zn==='미드')guide=' · A/B 사이트 계단으로 헤븐 진입';else if(zn==='미드 다리')guide=' · 사이트 방향 계단으로 이동';else if(zn==='헤븐 계단')guide=' · 계단을 올라가는 중';else if(zn==='헤븐')guide=' · 헤븐 고지대 도착';else if(zn==='A 연결로'||zn==='B 마켓')guide=' · 중앙 통로를 통해 헤븐으로';$('callout').textContent=zn+guide}
+ if(++mmF%4===0){drawMini();teamHud();spikeHud();revealTick();if(sbOn)renderSB();const zn=zoneName(cam.position.x,cam.position.z);let guide='';if(zn==='미드')guide=' · A/B 사이트 계단으로 헤븐 진입';else if(zn==='미드 다리')guide=' · 사이트 방향 계단으로 이동';else if(zn==='헤븐 계단')guide=' · 계단을 올라가는 중';else if(zn==='헤븐')guide=' · 헤븐 고지대 도착';else if(zn==='A 연결로'||zn==='B 마켓')guide=' · 중앙 통로를 통해 헤븐으로';$('callout').textContent=zn+guide}
  $('hp').style.width=hp+'%';$('hpt').innerHTML='<b>'+Math.ceil(hp)+'</b>'+(sh>0?'<small>🛡 '+Math.ceil(sh)+'</small>':'');
  $('top').classList.toggle('atk',atk);$('scL').textContent=ps;$('scR').textContent=es;$('tm').textContent=planted?'💣 '+Math.ceil(sc):prep>3?'구매':fmt(rt);$('tm').style.color=planted?'#ff4655':'#fff';
  $('en').textContent='라운드 '+rd+' · '+(atk?'공격':'수비');
@@ -2376,8 +2949,8 @@ function zoneName(x,z){const i=Math.floor(x/S),j=Math.floor(z/S);if(mapI)return 
  if(i>=5&&i<=8)return 'A 연결로';if(i>=15&&i<=19)return 'B 마켓';
  return '미드'}
 function teamHud(){const hx=n=>'#'+(AGC[n]||0x888888).toString(16).padStart(6,'0');
- const pt=a=>'<div class="pt pa'+agIdx(a.n)+(a.al?'':' dead')+(a.me?' me':'')+'"></div>';
- $('tmL').innerHTML=[{n:selectedAgent,al:!pdead,me:1}].concat(allies.map(a=>({n:a.ag,al:a.hp>0}))).map(pt).join('');
+ const pt=a=>'<div class="pt pa'+agIdx(a.n)+(a.al?'':' dead')+(a.me?' me':'')+(a.sp?' sp':'')+'"></div>',sp=u=>atk&&st==='play'&&!planted&&spkBy===u;
+ $('tmL').innerHTML=[{n:selectedAgent,al:!pdead,me:1,sp:sp(ME)}].concat(allies.map(a=>({n:a.ag,al:a.hp>0,sp:sp(a)}))).map(pt).join('');
  $('tmR').innerHTML=bots.map(b=>({n:b.ag,al:b.hp>0})).map(pt).join('')}
 let mmF=0;
 function drawMini(){const g=mmg,nw=performance.now();g.clearRect(0,0,mmc.width,mmc.height);g.drawImage(mmBg,0,0);
@@ -2393,7 +2966,7 @@ function drawMini(){const g=mmg,nw=performance.now();g.clearRect(0,0,mmc.width,m
  smokes.forEach(s=>{g.fillStyle='#7b5cffaa';g.beginPath();g.arc(s.x*MMS,s.z*MMS,(s.r||3.2)*MMS,0,7);g.fill()});
  if(planted){g.fillStyle='#ff4655';g.fillRect(spk.position.x*MMS-3,spk.position.z*MMS-3,6,6)}
  const dot=(p,c,r)=>{g.fillStyle=c;g.beginPath();g.arc(p.x*MMS,p.z*MMS,r,0,7);g.fill()};
- allies.forEach(a=>{if(a.hp>0)dot(a.g.position,'#4aa8ff',3.5)});
+ allies.forEach(a=>{if(a.hp>0)dot(a.g.position,'#4aa8ff',3.5)});if(atk&&!planted){const q=spkD||(spkBy&&spkBy!==ME&&spkBy.hp>0?spkBy.g.position:null);if(q){g.fillStyle='#ffd23f';g.fillRect(q.x*MMS-2.5,q.z*MMS-2.5,5,5)}}
  bots.forEach(b=>{if(b.hp>0&&(b.spot||0)>nw)dot(b.g.position,'#ff4655',3.5)});
  const p=cam.position,fx=-Math.sin(yaw),fz=-Math.cos(yaw),px=p.x*MMS,pz=p.z*MMS;
  g.fillStyle='#ffffff';g.beginPath();g.moveTo(px+fx*7,pz+fz*7);g.lineTo(px-fx*3-fz*4,pz-fz*3+fx*4);g.lineTo(px-fx*3+fz*4,pz-fz*3-fx*4);g.closePath();g.fill()}
@@ -2429,10 +3002,16 @@ addEventListener('contextmenu',e=>e.preventDefault());
 const knBase=new THREE.Group();while(kn.children.length)knBase.add(kn.children[0]);
 function setKnife(){while(kn.children.length)kn.remove(kn.children[0]);const sk=skinOf({n:'칼'});if(!sk)kn.add(knBase);else{const g=skinModel(sk);if(sk.id==='neon_k')g.scale.setScalar(.82);if(sk.id==='smoke_k')g.scale.setScalar(.8);kn.add(g)}}
 setKnife();
-const skImg={},SKCAT=[['보조 무기',['클래식','고스트','셰리프']],['기관단총',['스펙터']],['소총',['가디언','팬텀','밴달']],['저격소총',['마샬','오퍼레이터']],['근접 무기',['칼']]];let shopRun=0;
+const skImg={},SKW=['클래식','쇼티','프렌지','고스트','셰리프','스팅어','스펙터','버키','저지','불독','가디언','팬텀','밴달','마샬','아웃로','오퍼레이터','아레스','오딘','칼'];let shopRun=0,shopW='밴달',shopIO=null;const shopQ=[];
 function shopMarks(){document.querySelectorAll('.skc').forEach(c=>{const s=SKINS[c.dataset.i],on=mySkin[s.w]===s.id;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);c.querySelector('small').textContent=on?'장착 중':'무료'})}
-function openShop(){const g=$('shopg'),run=++shopRun;if(!g.children.length)SKCAT.forEach(([t,ws])=>{const h=document.createElement('h3');h.textContent=t;g.appendChild(h);SKINS.forEach((s,i)=>{if(!ws.includes(s.w))return;const c=document.createElement('button');c.className='skc';c.dataset.i=i;c.innerHTML='<img alt=""><b></b><small></small>';c.querySelector('b').textContent=s.n;c.onclick=()=>{if(mySkin[s.w]===s.id)delete mySkin[s.w];else mySkin[s.w]=s.id;try{localStorage.setItem('neon_skins',JSON.stringify(mySkin))}catch(e){}if(s.w==='칼')setKnife();else if(wp&&wp.n===s.w)setGun();shopMarks()};g.appendChild(c)})});const cs=[...g.querySelectorAll('.skc')];
- shopMarks();$('shop').style.display='flex';let i=0;const next=()=>{if(run!==shopRun||i>=cs.length)return;const s=SKINS[cs[i].dataset.i],m=cs[i].querySelector('img');i++;if(!skImg[s.id])try{skImg[s.id]=shootIcon(null,s,1)}catch(e){ren.setRenderTarget(null)}if(skImg[s.id])m.src=skImg[s.id];setTimeout(next,16)};setTimeout(next,30)}
+/* 화면에 보이는 칸부터 한 장씩 그림을 만듦 */
+function shopDraw(run){if(run!==shopRun)return;const c=shopQ.shift();if(!c)return setTimeout(shopDraw,80,run);if(c.isConnected&&c.dataset.v==='1'){const s=SKINS[c.dataset.i];if(!skImg[s.id])try{skImg[s.id]=shootIcon(null,s);if(s.t)TM.free(s)}catch(e){ren.setRenderTarget(null)}if(skImg[s.id])c.querySelector('img').src=skImg[s.id]}setTimeout(shopDraw,12,run)}
+function shopList(w){shopW=w;const g=$('shopg');shopQ.length=0;if(shopIO)shopIO.disconnect();g.textContent='';g.scrollTop=0;
+ document.querySelectorAll('#shopt button').forEach(b=>{const on=b.dataset.w===w;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ shopIO=new IntersectionObserver(L=>L.forEach(e=>{const c=e.target;c.dataset.v=e.isIntersecting?'1':'0';if(e.isIntersecting&&!c.querySelector('img').src&&!shopQ.includes(c))shopQ.push(c)}),{root:g,rootMargin:'160px'});
+ SKINS.forEach((s,i)=>{if(s.w!==w)return;const c=document.createElement('button');c.className='skc';c.dataset.i=i;c.innerHTML='<img alt=""><b></b><small></small>';c.querySelector('b').textContent=s.n;c.onclick=()=>{if(mySkin[s.w]===s.id)delete mySkin[s.w];else mySkin[s.w]=s.id;try{localStorage.setItem('neon_skins',JSON.stringify(mySkin))}catch(e){}if(s.w==='칼')setKnife();else if(wp&&wp.n===s.w)setGun();shopMarks()};g.appendChild(c);shopIO.observe(c)});shopMarks()}
+function openShop(){const t=$('shopt'),run=++shopRun;if(!t.children.length)SKW.forEach(w=>{const n=SKINS.filter(s=>s.w===w).length;if(!n)return;const b=document.createElement('button');b.dataset.w=w;b.innerHTML=(w==='칼'?'근접 무기':w)+'<i>'+n+'</i>';b.onclick=()=>shopList(w);t.appendChild(b)});
+ $('shop').style.display='flex';shopList(shopW);const b=t.querySelector('.on');if(b)t.scrollLeft=b.offsetLeft-t.clientWidth/2+b.offsetWidth/2;setTimeout(shopDraw,30,run)}
 function closeShop(){shopRun++;$('shop').style.display='none'}
 $('shopx').onclick=closeShop;addEventListener('keydown',e=>{if(e.code==='Escape'&&$('shop').style.display==='flex')closeShop()});
 /* ===== 로비 메뉴 ===== */
@@ -2580,13 +3159,13 @@ const NET=(()=>{
   const p=mkPeer(PRE+c,()=>{N.on=true;N.code=c;N.me=0;busy='';tell()});if(p)p.on('connection',onGuest)}
  function join(c){c=String(c).replace(/\D/g,'');if(c.length!==6){say('방 코드는 숫자 6개예요.');return}leave(true);N.guest=true;busy='방에 들어가는 중…';err='';ui();
   mkPeer('',p=>{const k=conn=p.connect(PRE+c,{reliable:true,serialization:'json'});const tm=setTimeout(()=>{if(conn===k&&!N.on){leave();say('방에 연결하지 못했어요. 와이파이나 데이터를 바꿔서 다시 해 보세요.')}},20000);
-   k.on('open',()=>{lastRx=now();send(k,{k:'hi',v:2,r:rr,n:FR.me.n,fc:FR.me.c})});k.on('data',m=>{if(conn===k&&m&&typeof m==='object'){lastRx=now();if(m.k==='in'){clearTimeout(tm);N.on=true;N.code=c;N.me=int(m.s,5);busy='';ui()}else if(m.k==='no'){clearTimeout(tm);leave();say(m.w==='full'?'방이 꽉 찼어요.':m.w==='play'?'지금 게임 중이라 자리가 없어요. 끝나면 다시 들어와 주세요.':'버전이 달라요. 새로고침하고 다시 해 주세요.')}else if(N.on)fromHost(m)}});
+   k.on('open',()=>{lastRx=now();send(k,{k:'hi',v:3,r:rr,n:FR.me.n,fc:FR.me.c})});k.on('data',m=>{if(conn===k&&m&&typeof m==='object'){lastRx=now();if(m.k==='in'){clearTimeout(tm);N.on=true;N.code=c;N.me=int(m.s,5);busy='';ui()}else if(m.k==='no'){clearTimeout(tm);leave();say(m.w==='full'?'방이 꽉 찼어요.':m.w==='play'?'지금 게임 중이라 자리가 없어요. 끝나면 다시 들어와 주세요.':'버전이 달라요. 새로고침하고 다시 해 주세요.')}else if(N.on)fromHost(m)}});
    k.on('close',()=>{if(conn===k)lost()})})}
  function lost(){const inGame=st==='play'||st==='between'||st==='pick';leave();if(inGame)toLobby();$('roomp').classList.add('on');say('방장과 연결이 끊겼어요.')}
  function toLobby(){if(st==='pick')PICK.close();bots.forEach(b=>scene.remove(b.g));allies.forEach(b=>scene.remove(b.g));bots=[];allies=[];clearAgentObjects();firing=false;st='menu';hideWin();$('buy').style.display='none';$('res').classList.add('no');$('go').textContent='시작';$('ov').style.display='flex';if(document.pointerLockElement)document.exitPointerLock();lobbyInfo()}
  function leave(q){const p=peer,g=N.G;peer=null;conn=null;N.G=[];if(N.host)allies.concat(bots).forEach(a=>{if(a.net)unremote(a)});N.on=N.host=N.guest=false;N.code='';N.me=N.uid=0;N.TS=5;N.mates=[];busy='';ev=[];lockAg='';document.body.classList.remove('net');if(p)setTimeout(()=>{try{p.destroy()}catch(e){}},60);if(!q)ui()}
  /* ---------- 방장: 손님 관리 ---------- */
- function onGuest(c){let g=null;c.on('data',m=>{if(!m||typeof m!=='object')return;if(!g){if(m.k!=='hi')return;if(m.v!==2){send(c,{k:'no',w:'ver'});return}const s=[1,2,3,4].find(q=>!N.G.some(o=>o.s===q)),ing=st==='pick'||st==='play'||st==='between',tm=pickTm();if(!N.on||!s||ing&&tm<0){send(c,{k:'no',w:N.on&&s?'play':'full'});setTimeout(()=>c.close(),500);return}
+ function onGuest(c){let g=null;c.on('data',m=>{if(!m||typeof m!=='object')return;if(!g){if(m.k!=='hi')return;if(m.v!==3){send(c,{k:'no',w:'ver'});return}const s=[1,2,3,4].find(q=>!N.G.some(o=>o.s===q)),ing=st==='pick'||st==='play'||st==='between',tm=pickTm();if(!N.on||!s||ing&&tm<0){send(c,{k:'no',w:N.on&&s?'play':'full'});setTimeout(()=>c.close(),500);return}
     g={c,s,n:clean(m.n),fc:okC(m.fc)?m.fc:'',ag:'',in:false,t:now(),e:[],ack:0,d:{},tm:Math.max(0,tm),r:int(m.r,100000),u:0,sq:0};N.G.push(g);N.G.sort((a,b)=>a.s-b.s);send(c,{k:'in',s});tell();if(st==='pick'||st==='play'||st==='between')send(c,pickMsg())}
    else{g.t=now();if(N.G.includes(g))fromGuest(g,m)}});
   const bye=()=>{if(g&&N.G.includes(g))drop(g)};c.on('close',bye);c.on('error',bye)}
@@ -2687,7 +3266,7 @@ const NET=(()=>{
   case'tm':swap(g.s);break;
   case'hb':if(int(m.r,100000)!==g.r){g.r=int(m.r,100000);if(idle())tell()}break;
   case'rdy':if(m.id===round){g.rdy=true;allRdy()}break;
-  case'plant':if(m.id===round&&st==='play'&&prep<=0&&atk===g.u<5&&!planted&&g.a&&g.a.hp>0){const x=num(m.x,0,120),z=num(m.z,0,120),s=SITES.find(q=>Math.hypot(q.x-x,q.z-z)<7);if(s)doPlant(x,z,s.n)}break;
+  case'plant':if(m.id===round&&st==='play'&&prep<=0&&atk===g.u<5&&!planted&&g.a&&g.a.hp>0&&spkBy===g.a){const x=num(m.x,0,120),z=num(m.z,0,120),s=SITES.find(q=>Math.hypot(q.x-x,q.z-z)<7);if(s)doPlant(x,z,s.n)}break;
   case'def':if(m.id===round&&st==='play'&&planted&&atk===g.u>=5&&g.a&&g.a.hp>0&&Math.hypot(g.a.tx-spk.position.x,g.a.tz-spk.position.z)<5)endRound(g.u<5,'스파이크 해체됨');break;
   case'u':{if(m.id!==round||!g.in||!g.a||g.a.net!==g||!Array.isArray(m.m))return;const a=g.a,v=a.nv,r=m.m;put(a,r);const h=num(r[3],0,200),k=m.a2|0;v.pq=v.pq.filter(p=>p.q>k);v.safe=(r[5]|0)&32;if(!(h<=0&&a.rT&&now()-a.rT<900)){const w=v.hp;v.hp=h;v.sh=num(r[10],0,200);if(h>0)v.pq.forEach(p=>shot(v,p.n));if(v.hp<=0&&w>0){v.hp=0;a.g.visible=false;O.burst(a.g.position,a.ally?0x4aa8ff:0xff4655,12)}else if(v.hp>0&&w<=0){a._dd=false;a.hist=[];a.g.visible=true}}v.bl=r[5]&4?.3:0;(g.u<5?teamCr:foeCr)[g.u<5?g.u-1:g.u-5]=int(r[8],9001);
    if(st==='play'&&prep<=0){const E=g.u>=5,T=i=>E?i?allies[i-1]:ME:bots[i];
@@ -2706,6 +3285,7 @@ const NET=(()=>{
  function snap(m){const L=others(),F=flip(),mU=F?m.B:m.U,mB=F?m.U:m.B;rq_=m.q|0;rxDo(()=>{
    if(Math.abs(prep-m.p)>.35||(m.p<=0)!==(prep<=0))prep=num(m.p,-1,30);if(Math.abs(rt-m.r)>.5)rt=num(m.r,0,200);
    if(Array.isArray(m.S)){const x=num(m.S[0],0,120),z=num(m.S[1],0,120);if(!planted){const s=SITES.slice().sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z))[0];O.plant(x,z,s.n)}else if(Math.hypot(spk.position.x-x,spk.position.z-z)>.3){spk.position.x=x;spk.position.z=z}if(Math.abs(sc-m.S[2])>.5)sc=num(m.S[2],0,60);optP=0}else if(planted&&now()-optP>1500){planted=false;spk.visible=false}
+   if(Array.isArray(m.C)&&!planted){const c=m.C[0]|0;if(c===-1){const x=num(m.C[1],0,120),z=num(m.C[2],0,120);if(!spkD||Math.hypot(spkD.x-x,spkD.z-z)>.3)setDrop(x,z)}else if(c>=0){const mine=c>=5===F,i=c%5,u=mine?i===mi()?ME:allies[L.indexOf(i)]:bots[i];if(u&&u!==spkBy)takeSpike(u,!spkD)}}
    while(pend.length&&pend[0].q<=m.a)pend.shift();
    (mB||[]).forEach((r,i)=>{const b=bots[i];if(!b)return;put(b,r);const v=b.nv;const w={hp:num(r[3],0,300),sh:num(r[10],0,200),safe:(r[5]|0)&32};if(w.hp>0){pend.forEach(p=>{if(p.i===i)p.l.forEach(n=>shot(w,n))});if(hits[i])hits[i].l.forEach(n=>shot(w,n))}const h=w.hp;v.sh=w.sh;v.safe=w.safe;if(h<=0&&v.hp>0){b.g.visible=false;O.burst(b.g.position,0xff4655,12)}else if(h>0&&v.hp<=0){b.g.visible=true;b._dd=false}v.hp=h;v.fl=r[5]|0;if(r[9]>0){const t=now()+num(r[9],0,60)*1e3;if(t>(b.rev||0)+200)b.rev=t}});
    (mU||[]).forEach((r,t)=>{if(t===mi())return;const a=allies[L.indexOf(t)];if(!a)return;put(a,r);const h=num(r[3],0,300),v=a.nv;if(h<=0&&v.hp>0&&!(a.rT&&now()-a.rT<900)){v.hp=0;a.g.visible=false;O.burst(a.g.position,0x4aa8ff,12)}else if(h>0){if(v.hp<=0){a.g.visible=true;a._dd=false}v.hp=h}a.bl=r[5]&4?.3:0;if(r[8]!==undefined)teamCr[L.indexOf(t)]=int(r[8],9001)});
@@ -2716,7 +3296,7 @@ const NET=(()=>{
  function flush(){if(now()-lastTx<HZ-4)return;lastTx=now();const e=takeEv();cnt++;
   if(N.guest){const h=[];hits.forEach((q,i)=>{if(q&&q.n>0){h.push([i,r2(q.n),q.l.map(r2)]);pend.push({q:seq+1,i,l:q.l})}});hits=[];const x=Object.values(stat).map(([i,k,n,b])=>k==='bl'?[i,k,n,b.blk]:[i,k,n]);stat={};const m={k:'u',id:round,q:++seq,a2:rq_,m:meRow()};if(h.length)m.h=h;if(x.length)m.x=x;if(heals.length){m.a=heals;heals=[]}if(e.length)m.e=e;send(conn,m);return}
   const U=[meRow()].concat(allies.map((a,i)=>unRow(a,teamCr[i]))),B=bots.map((b,i)=>unRow(b,foeCr[i])),K=cnt%10?null:{my:SB.my.map(o=>[o.k,o.d,o.a]),foe:SB.foe.map(o=>[o.k,o.d,o.a])};
-  N.G.forEach(g=>{if(!g.in)return;e.forEach(q=>g.e.push(q));const dc=g.c.dataChannel;if(dc&&dc.bufferedAmount>48000)return;const m={k:'s',id:round,q:++g.sq,p:r2(prep),r:r2(rt),a:g.ack,U,B};if(planted)m.S=[r2(spk.position.x),r2(spk.position.z),r2(sc)];if(K)m.K=K;if(g.e.length){m.e=g.e.splice(0,100)}
+  N.G.forEach(g=>{if(!g.in)return;e.forEach(q=>g.e.push(q));const dc=g.c.dataChannel;if(dc&&dc.bufferedAmount>48000)return;const m={k:'s',id:round,q:++g.sq,p:r2(prep),r:r2(rt),a:g.ack,U,B};if(planted)m.S=[r2(spk.position.x),r2(spk.position.z),r2(sc)];else m.C=spkD?[-1,r2(spkD.x),r2(spkD.z)]:[spkBy===ME?0:allies.includes(spkBy)?allies.indexOf(spkBy)+1:bots.includes(spkBy)?bots.indexOf(spkBy)+5:-2];if(K)m.K=K;if(g.e.length){m.e=g.e.splice(0,100)}
    const d=g.d,o={};if(d.rev){o.R=d.rev;d.rev=0}if(d.hurt>0){o.h=r2(d.hurt);d.hurt=0}if(d.heal>0){o.H=r2(d.heal);d.heal=0}if(d.bl>0){o.b=[r2(d.bl),(g.a&&g.a.blk)||'omen'];d.bl=0}if(d.slow>0){o.w=r2(d.slow);d.slow=0}for(const k in o){m.d=o;break}send(g.c,m)})}
  update=function(dt){O.upd(dt);if(!N.on||st!=='play')return;
   allies.forEach(a=>{if(a.net)glide(a,dt)});if(N.host)bots.forEach(b=>{if(b.net)glide(b,dt)});
