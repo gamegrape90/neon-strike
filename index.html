@@ -360,7 +360,7 @@ const GATE=(()=>{
    for(const e of[.06,H]){const b=new THREE.Mesh(new THREE.BoxGeometry(L,.09,.09),mat[1]);b.position.set(w.position.x,y+e,w.position.z);b.rotation.y=w.rotation.y;grp.add(b)}}
   scene.add(grp)}
  const inside=(x,z)=>zone&&zone[Math.floor(x/S)+Math.floor(z/S)*M[0].length]===1;
- return{get segs(){return segs},inside,
+ return{get segs(){return segs},get ready(){return key===M},inside,
   hit(x,z,r){if(prep<=0||st!=='play'||key!==M)return false;for(const s of segs){const u=s.v?x:z,w=s.v?z:x;if(Math.abs(u-s.at)<r+.1&&w>s.a*S-r&&w<s.b*S+r)return true}return false},
   tick(dt){const on=st==='play'&&prep>0;if(on&&key!==M){key=M;calc();draw();k=1}if(!grp)return;if(on){k=1;const p=cam.position;if(!pdead){if(inside(p.x,p.z)){lx=p.x;lz=p.z}else if(inside(lx,lz)&&Math.hypot(lx-p.x,lz-p.z)<3){p.x=lx;p.z=lz}}mat[0].map.offset.y=(performance.now()*.00006)%1}else k=st==='play'?Math.max(0,k-dt*2):0;
    grp.visible=k>0;if(k>0){mat[0].opacity=.7*k;mat[1].opacity=.9*k}}}})();
@@ -2477,24 +2477,28 @@ function fightB(u,T,dist,ang,vis,dt){const q=u.g.position,sp=3.3+1.2*botSk(u);u.
 function botAnim(dt){spikeView();for(const L of[bots,allies])for(const u of L){if(u.hp<=0||!u.ch)continue;const q=u.g.position,dx=u.ax===undefined?0:q.x-u.ax,dz=u.ax===undefined?0:q.z-u.az,d=Math.hypot(dx,dz),v=dt>0&&d<1?Math.min(5,d/dt):0,k=Math.min(1,dt*8);u.ax=q.x;u.az=q.z;u.am=(u.am||0)+(Math.min(1,v/4)-(u.am||0))*k;if(d<1)u.wk=(u.wk||0)+d*3.1;u.br=(u.br||0)+dt*1.7;
  if(d>1e-4&&d<1){const a=u.g.rotation.y,c=Math.cos(a),s=Math.sin(a);u.mx=(u.mx||0)+((dx*c-dz*s)/d-(u.mx||0))*k;u.mz=(u.mz===undefined?1:u.mz)+((dx*s+dz*c)/d-(u.mz===undefined?1:u.mz))*k}
  u.cr=(u.cr||0)+((u.kneel?1:0)-(u.cr||0))*k;u.ts.value=u.bl>0||u.slow>0?.5:0;poseUnit(u)}}
-/* ===== 스파이크 운반자: 공격팀에서 한 명만 들고, 쓰러지면 그 자리에 떨어짐. 라운드마다 랜덤 ===== */
-let spkBy=null,spkD=null,spkLast=null,spkIdx=-1;const spkBk=makeSpikeModel();spkBk.scale.setScalar(.42);spkBk.visible=false;scene.add(spkBk);
+/* ===== 스파이크 운반자: 라운드가 시작되면 공격팀 진영 바닥에 있고, 주운 한 명만 듦. 쓰러지면 그 자리에 떨어짐 ===== */
+let spkBy=null,spkD=null,spkLast=null;const spkBk=makeSpikeModel();spkBk.scale.setScalar(.42);spkBk.visible=false;scene.add(spkBk);
 const spkTeam=()=>atk?[ME,...allies]:bots,spkAl=u=>u===ME?!pdead&&hp>0:u.hp>0,spkPos=u=>u===ME?cam.position:u.g.position;
 function spkNote(t){$('msg').textContent=t;mt=2}
 function takeSpike(u,first){spkBy=u;spkD=null;spkLast=null;spk.visible=false;if(u===ME){spkNote(first?'내가 스파이크 운반자예요':'스파이크를 주웠어요');if(!first)tone(740,0,.12,.12)}else if(!first&&atk)spkNote((u.ag||'아군')+' 스파이크 획득')}
 /* 갈 수 없는 곳(벽·낭떠러지)이면 가장 가까운 바닥으로 */
 function dropSpike(x,z){const fd=bfsTo(SITES[0].x,SITES[0].z),ok=(a,b)=>!hit(a,b,.45)&&fd[cellOf(a,b)]>=0;let X=x,Z=z;if(!ok(x,z))o:for(let r=.5;r<45;r+=.5)for(let k=0;k<16;k++){const a=k/16*6.2832,p=x+Math.cos(a)*r,q=z+Math.sin(a)*r;if(p>0&&q>0&&ok(p,q)){X=p;Z=q;break o}}
  setDrop(X,Z)}
-function setDrop(x,z){spkBy=null;spkLast=null;spkD={x,z};spk.position.set(x,.01+heavenHeight(x,z),z);spk.visible=true;tone(240,0,.2,vol3(x,z,.2),'square');if(atk)spkNote('스파이크가 떨어졌어요')}
+/* 공격팀 진영 바닥의 빈자리: 서 있는 사람과 겹치지 않고, 구매 단계 벽 안쪽 */
+function placeSpike(L){const P=L.map(spkPos),cx=P.reduce((a,p)=>a+p.x,0)/P.length,cz=P.reduce((a,p)=>a+p.z,0)/P.length,fd=bfsTo(SITES[0].x,SITES[0].z),g=GATE.ready;let b=null,bd=-1;
+ for(let i=0;i<240;i++){const a=Math.random()*6.2832,r=Math.random()*(i<160?8:14),x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;if(x<0||z<0||hit(x,z,.6)||!(fd[cellOf(x,z)]>=0)||g&&!GATE.inside(x,z))continue;const d=Math.min(...P.map(p=>Math.hypot(p.x-x,p.z-z)));if(d>=2.6){setDrop(x,z,true);return}if(d>bd){bd=d;b=[x,z]}}
+ if(b)setDrop(b[0],b[1],true);else setDrop(P[0].x,P[0].z,true)}
+function setDrop(x,z,s){spkBy=null;spkLast=null;spkD={x,z,s:!!s};spk.position.set(x,.01+heavenHeight(x,z),z);spk.visible=true;if(s)return;tone(240,0,.2,vol3(x,z,.2),'square');if(atk)spkNote('스파이크가 떨어졌어요')}
 function spikeC(){if(st!=='play'||planted){spkBy=spkD=null;return}if(NET.guest)return;const L=spkTeam();if(!L.length)return;
- if(!spkD&&(!spkBy||!L.includes(spkBy))){let i=Math.floor(Math.random()*L.length);if(i===spkIdx&&L.length>1)i=(i+1+Math.floor(Math.random()*(L.length-1)))%L.length;spkIdx=i;takeSpike(L[i],true)}
+ if(!spkD){if(!spkBy){if(prep>0&&!GATE.ready)return;placeSpike(L)}else if(!L.includes(spkBy)){if(spkLast)dropSpike(spkLast[0],spkLast[1]);else placeSpike(L)}}
  if(spkBy){const p=spkPos(spkBy);if(spkAl(spkBy))spkLast=[p.x,p.z];else{const q=spkLast||[p.x,p.z];dropSpike(q[0],q[1])}}
  if(spkD)for(const u of L)if(spkAl(u)){const p=spkPos(u);if(Math.hypot(p.x-spkD.x,p.z-spkD.z)<1.5){takeSpike(u);break}}}
 /* 떨어진 스파이크는 가장 가까운 공격 봇 한 명이 주우러 감 */
 function spkFetch(L){let b=null,bd=1e9;for(const u of L){if(u.hp<=0||u.net)continue;const p=u.g.position,d=Math.hypot(p.x-spkD.x,p.z-spkD.z)-(u.ftc?4:0);if(d<bd){bd=d;b=u}}for(const u of L)u.ftc=u===b;return b}
 function spikeView(){const u=spkBy,on=st==='play'&&!planted&&u&&u!==ME&&u.hp>0&&!u.inv&&u.g.visible;spkBk.visible=!!on;if(on){const p=u.g.position,a=u.g.rotation.y;spkBk.position.set(p.x-Math.sin(a)*.27,p.y+.92,p.z-Math.cos(a)*.27);spkBk.rotation.y=a}
  if(spkD&&!planted&&st==='play')spk.visible=true}
-function spikeHud(){const e=$('spkh'),t=st!=='play'||planted||!atk?'':spkD?'스파이크 떨어짐':spkBy===ME&&!pdead?'스파이크 운반 중':'';if(e.textContent!==t)e.textContent=t;e.style.display=t?'block':'none';e.classList.toggle('dr',!!spkD)}
+function spikeHud(){const e=$('spkh'),t=st!=='play'||planted||!atk?'':spkD?spkD.s?'스파이크를 주우세요':'스파이크 떨어짐':spkBy===ME&&!pdead?'스파이크 운반 중':'';if(e.textContent!==t)e.textContent=t;e.style.display=t?'block':'none';e.classList.toggle('dr',!!spkD)}
 function tick(dt){plActive=false;if(!planted){rt-=dt;if(rt<=0&&st==='play')endRound(!atk,'시간 초과')}else{sc-=dt;spikeTick(dt);if(sc<=0&&st==='play'){boom();snd(60,.6,.3);$('fl').style.opacity=1;endRound(atk,'스파이크 폭발!')}}
  const s=atk&&!planted&&!pdead&&spkBy===ME&&SITES.find(s=>Math.hypot(s.x-cam.position.x,s.z-cam.position.z)<5);
  const dz2=!atk&&planted&&!pdead&&Math.hypot(spk.position.x-cam.position.x,spk.position.z-cam.position.z)<3;$('pl').style.display=(s||dz2)&&st==='play'?'flex':'none';$('pl').innerHTML=dz2?'스파이크<br>해체(꾹)':'스파이크<br>설치(꾹)';
@@ -3327,7 +3331,7 @@ const NET=(()=>{
  function snap(m){const L=others(),F=flip(),mU=F?m.B:m.U,mB=F?m.U:m.B;rq_=m.q|0;rxDo(()=>{
    if(Math.abs(prep-m.p)>.35||(m.p<=0)!==(prep<=0))prep=num(m.p,-1,30);if(Math.abs(rt-m.r)>.5)rt=num(m.r,0,200);
    if(Array.isArray(m.S)){const x=num(m.S[0],0,120),z=num(m.S[1],0,120);if(!planted){const s=SITES.slice().sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z))[0];O.plant(x,z,s.n)}else if(Math.hypot(spk.position.x-x,spk.position.z-z)>.3){spk.position.x=x;spk.position.z=z}if(Math.abs(sc-m.S[2])>.5)sc=num(m.S[2],0,60);optP=0}else if(planted&&now()-optP>1500){planted=false;spk.visible=false}
-   if(Array.isArray(m.C)&&!planted){const c=m.C[0]|0;if(c===-1){const x=num(m.C[1],0,120),z=num(m.C[2],0,120);if(!spkD||Math.hypot(spkD.x-x,spkD.z-z)>.3)setDrop(x,z)}else if(c>=0){const mine=c>=5===F,i=c%5,u=mine?i===mi()?ME:allies[L.indexOf(i)]:bots[i];if(u&&u!==spkBy)takeSpike(u,!spkD)}}
+   if(Array.isArray(m.C)&&!planted){const c=m.C[0]|0;if(c===-1){const x=num(m.C[1],0,120),z=num(m.C[2],0,120);if(!spkD||Math.hypot(spkD.x-x,spkD.z-z)>.3)setDrop(x,z,m.C[3]===1)}else if(c>=0){const mine=c>=5===F,i=c%5,u=mine?i===mi()?ME:allies[L.indexOf(i)]:bots[i];if(u&&u!==spkBy)takeSpike(u,!spkD)}}
    while(pend.length&&pend[0].q<=m.a)pend.shift();
    (mB||[]).forEach((r,i)=>{const b=bots[i];if(!b)return;put(b,r);const v=b.nv;const w={hp:num(r[3],0,300),sh:num(r[10],0,200),safe:(r[5]|0)&32};if(w.hp>0){pend.forEach(p=>{if(p.i===i)p.l.forEach(n=>shot(w,n))});if(hits[i])hits[i].l.forEach(n=>shot(w,n))}const h=w.hp;v.sh=w.sh;v.safe=w.safe;if(h<=0&&v.hp>0){b.g.visible=false;O.burst(b.g.position,0xff4655,12)}else if(h>0&&v.hp<=0){b.g.visible=true;b._dd=false}v.hp=h;v.fl=r[5]|0;if(r[9]>0){const t=now()+num(r[9],0,60)*1e3;if(t>(b.rev||0)+200)b.rev=t}});
    (mU||[]).forEach((r,t)=>{if(t===mi())return;const a=allies[L.indexOf(t)];if(!a)return;put(a,r);const h=num(r[3],0,300),v=a.nv;if(h<=0&&v.hp>0&&!(a.rT&&now()-a.rT<900)){v.hp=0;a.g.visible=false;O.burst(a.g.position,0x4aa8ff,12)}else if(h>0){if(v.hp<=0){a.g.visible=true;a._dd=false}v.hp=h}a.bl=r[5]&4?.3:0;if(r[8]!==undefined)teamCr[L.indexOf(t)]=int(r[8],9001)});
@@ -3338,7 +3342,7 @@ const NET=(()=>{
  function flush(){if(now()-lastTx<HZ-4)return;lastTx=now();const e=takeEv();cnt++;
   if(N.guest){const h=[];hits.forEach((q,i)=>{if(q&&q.n>0){h.push([i,r2(q.n),q.l.map(r2)]);pend.push({q:seq+1,i,l:q.l})}});hits=[];const x=Object.values(stat).map(([i,k,n,b])=>k==='bl'?[i,k,n,b.blk]:[i,k,n]);stat={};const m={k:'u',id:round,q:++seq,a2:rq_,m:meRow()};if(h.length)m.h=h;if(x.length)m.x=x;if(heals.length){m.a=heals;heals=[]}if(e.length)m.e=e;send(conn,m);return}
   const U=[meRow()].concat(allies.map((a,i)=>unRow(a,teamCr[i]))),B=bots.map((b,i)=>unRow(b,foeCr[i])),K=cnt%10?null:getK();
-  N.G.forEach(g=>{if(!g.in)return;e.forEach(q=>g.e.push(q));const dc=g.c.dataChannel;if(dc&&dc.bufferedAmount>48000)return;const m={k:'s',id:round,q:++g.sq,p:r2(prep),r:r2(rt),a:g.ack,U,B};if(planted)m.S=[r2(spk.position.x),r2(spk.position.z),r2(sc)];else m.C=spkD?[-1,r2(spkD.x),r2(spkD.z)]:[spkBy===ME?0:allies.includes(spkBy)?allies.indexOf(spkBy)+1:bots.includes(spkBy)?bots.indexOf(spkBy)+5:-2];if(K)m.K=K;if(g.e.length){m.e=g.e.splice(0,100)}
+  N.G.forEach(g=>{if(!g.in)return;e.forEach(q=>g.e.push(q));const dc=g.c.dataChannel;if(dc&&dc.bufferedAmount>48000)return;const m={k:'s',id:round,q:++g.sq,p:r2(prep),r:r2(rt),a:g.ack,U,B};if(planted)m.S=[r2(spk.position.x),r2(spk.position.z),r2(sc)];else m.C=spkD?[-1,r2(spkD.x),r2(spkD.z),spkD.s?1:0]:[spkBy===ME?0:allies.includes(spkBy)?allies.indexOf(spkBy)+1:bots.includes(spkBy)?bots.indexOf(spkBy)+5:-2];if(K)m.K=K;if(g.e.length){m.e=g.e.splice(0,100)}
    const d=g.d,o={};if(d.rev){o.R=d.rev;d.rev=0}if(d.hurt>0){o.h=r2(d.hurt);d.hurt=0}if(d.heal>0){o.H=r2(d.heal);d.heal=0}if(d.bl>0){o.b=[r2(d.bl),(g.a&&g.a.blk)||'omen'];d.bl=0}if(d.slow>0){o.w=r2(d.slow);d.slow=0}for(const k in o){m.d=o;break}send(g.c,m)})}
  update=function(dt){O.upd(dt);if(!N.on||st!=='play')return;
   allies.forEach(a=>{if(a.net)glide(a,dt)});if(N.host)bots.forEach(b=>{if(b.net)glide(b,dt)});
