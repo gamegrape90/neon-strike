@@ -2864,7 +2864,7 @@ function kill(b,head){b.g.visible=false;roundPlayerKills++;if(roundPlayerKills==
 function ultOpen(){
  if(uk<ultNeed()||st!=='play'||prep>0||pdead||ultState)return;
  if(selectedAgent==='오멘'){
-  $('ulttitle').textContent='그림자 속에서';$('ultdesc').textContent='이동할 위치를 선택하세요';$('ultp').style.display='flex';
+  if(document.pointerLockElement)document.exitPointerLock();$('ulttitle').textContent='그림자 속에서';$('ultdesc').textContent='이동할 위치를 선택하세요';$('ultp').style.display='flex';
   document.querySelectorAll('#ultp [data-s]').forEach(b=>b.style.display=b.dataset.s==='c'&&SITES.length<3?'none':'inline-block');
  }else activateUltimate();
 }
@@ -3042,7 +3042,7 @@ addEventListener('resize',rz);rz();requestAnimationFrame(loop);
 
 /* 입력 */
 const jl=$('jl'),jr=$('jr'),jb=$('jb'),jk=$('jk');let jid=null,jo,lid=null,lp;
-const mouse=e=>{if(e.pointerType!=='mouse')return false;if(e.button===2){if(ultState&&ultState.type==='제트')throwAll();else adsOn=true;return true}if(!document.pointerLockElement){if(noLock)firing=true;else tryLock()}else firing=true;return true};
+const mouse=e=>e.pointerType==='mouse';
 /* 마우스 고정이 허용되지 않는 창: 커서를 움직이는 대로 시점이 돌고, 화면 끝에 대면 계속 회전 */
 let noLock=false,edge=0;const lockFail=()=>{noLock=true};addEventListener('pointerlockerror',lockFail);document.addEventListener('pointerlockerror',lockFail);
 function tryLock(){try{if(!document.body.requestPointerLock)return lockFail();const r=document.body.requestPointerLock();if(r&&r.catch)r.catch(lockFail)}catch(e){lockFail()}}
@@ -3050,12 +3050,17 @@ addEventListener('pointermove',e=>{if(!noLock||e.pointerType!=='mouse'||document
 jl.onpointerdown=e=>{if(mouse(e))return;jid=e.pointerId;jl.setPointerCapture(jid);jo={x:e.clientX,y:e.clientY};jb.style.left=jo.x-50+'px';jb.style.top=jo.y-50+'px';jb.style.display='block';jk.style.transform='none'};
 jl.onpointermove=e=>{if(e.pointerId!==jid)return;const dx=e.clientX-jo.x,dy=e.clientY-jo.y,l=Math.hypot(dx,dy)||1,k=Math.min(l,50);
  jx=dx/l*k/50;jy=dy/l*k/50;jk.style.transform=`translate(${dx/l*k}px,${dy/l*k}px)`};
-const jup=e=>{if(e.pointerType==='mouse'){if(e.button===2)adsOn=false;else firing=false;return}if(e.pointerId===jid){jid=null;jx=jy=0;jb.style.display='none'}};
+const jup=e=>{if(mouse(e))return;if(e.pointerId===jid){jid=null;jx=jy=0;jb.style.display='none'}};
 jl.onpointerup=jl.onpointercancel=jup;
 jr.onpointerdown=e=>{if(mouse(e))return;lid=e.pointerId;jr.setPointerCapture(lid);lp={x:e.clientX,y:e.clientY}};
 jr.onpointermove=e=>{if(e.pointerId!==lid)return;const k=1-.55*ads;yaw-=(e.clientX-lp.x)*.006*k;pitch-=(e.clientY-lp.y)*.006*k;lp={x:e.clientX,y:e.clientY}};
-jr.onpointerup=jr.onpointercancel=e=>{if(e.pointerType==='mouse'){if(e.button===2)adsOn=false;else firing=false;return}if(e.pointerId===lid)lid=null};
+jr.onpointerup=jr.onpointercancel=e=>{if(mouse(e))return;if(e.pointerId===lid)lid=null};
 addEventListener('mousemove',e=>{if(document.pointerLockElement){const k=1-.55*ads;yaw-=e.movementX*.0022*k;pitch-=e.movementY*.0022*k}});
+/* 컴퓨터 마우스: 좌클릭 = 발사, 우클릭 = 조준(누르는 동안). 화면 고정 중에도, 두 버튼을 같이 눌러도 됨 */
+const isPc=()=>document.documentElement.classList.contains('pc'),mOff=()=>{firing=false;adsOn=false};
+addEventListener('mousedown',e=>{if(!isPc()||(e.button!==0&&e.button!==2))return;const lk=!!document.pointerLockElement;if(!lk&&e.target!==jl&&e.target!==jr&&e.target!==$('cv'))return;if((st!=='play'&&st!=='between')||buyOpen())return;if(!lk&&!noLock)tryLock();if(e.button===0)firing=!pdead;else if(ultState&&ultState.type==='제트')throwAll();else adsOn=!pdead});
+addEventListener('mouseup',e=>{if(!isPc())return;if(e.button===0)firing=false;else if(e.button===2)adsOn=false});
+addEventListener('blur',mOff);document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement)mOff()});
 const fb=$('fire');fb.onpointerdown=e=>{firing=true;fb.setPointerCapture(e.pointerId)};fb.onpointerup=fb.onpointercancel=()=>firing=false;
 $('rl').onpointerdown=startReload;$('jump').onpointerdown=jump;AB.forEach((a,i)=>$(a.id).onpointerdown=()=>useAb(i));
 $('ads').onpointerdown=()=>{if(ultState&&ultState.type==='제트'){throwAll();return}adsOn=!adsOn};$('sw').onpointerdown=()=>swapSlot();$('dr').onpointerdown=dropCurrent;$('pk').onpointerdown=()=>{pickDrop()};$('tabb').onpointerdown=()=>{sbOn=!sbOn;showSB()};$('sl').onpointerdown=slide;$('kf').onpointerdown=()=>{knOn=!knOn;adsOn=false};$('ax').onpointerdown=ultOpen;const pb=$('pl');pb.onpointerdown=e=>{plh=true;pb.setPointerCapture(e.pointerId)};pb.onpointerup=pb.onpointercancel=()=>plh=false;
